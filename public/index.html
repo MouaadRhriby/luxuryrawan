@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f0e7">
+<title>Rawan Luxury Boutique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+/* VOICE: quiet luxury maison, calm, warm, confident
+   IDEA: a jewellery-box vitrine: pieces turning on a lit carousel inside a midnight showroom
+   PICTURE: real product photos on a 3D rotating ring around the brand medallion, gold dust in the air
+   COLOUR and TYPE: brand navy #2e2620, ivory #f6f0e8, bronze #b0805a (from the logo); Cinzel + Cormorant + Manrope
+   LAYOUT: shop (hero, collection, boutique, contact) · product page · cart & checkout to WhatsApp */
+:root{color-scheme:dark;
+--bg:#f6f0e7;--ink:#f6f0e8;--soft:#7a6c5f;
+--card:rgba(255,252,247,.82);--line:rgba(217,181,140,.32);
+--navy:#2e2620;--ivory:#f6f0e8;--bz:#b0805a;--bz2:#d9b58c;
+--btn:#d9b58c;--btnInk:#2e2620}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#ebdfcc;color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance;font-weight:600}
+h2{font:600 clamp(36px,5vw,56px)/1.02 "Cormorant Garamond",Georgia,serif}
+a{color:inherit}img{display:block;max-width:100%}
+button{font-family:inherit}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.eb{font:italic 600 20px "Cormorant Garamond",serif;color:var(--bz);margin-bottom:10px;display:block}
+:focus-visible{outline:2px solid var(--bz2);outline-offset:3px}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* nav */
+nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--ivory) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid #e6dccd;color:#2e2620}
+nav .wrap{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:48px;height:48px;object-fit:contain}
+.brand span{font:600 18px Cinzel,serif;letter-spacing:.04em;line-height:1}
+.brand small{display:block;font:500 11px Manrope,sans-serif;color:#8a6a4f;margin-top:3px}
+nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{display:block;padding:10px 13px;text-decoration:none;font-size:15px;border-radius:99px}
+nav ul a:hover{background:#2e26200f}
+.cartb{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#2e2620;color:#f6f0e8;text-decoration:none;flex:none}
+.cartb.mo{display:none;background:transparent;color:#2e2620;box-shadow:inset 0 0 0 1px #d9c9b4;margin-left:auto}
+.cartb b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--bz);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:99px;border:0;font:600 16px Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.gold{background:linear-gradient(135deg,var(--bz2),var(--bz));color:#2e2620;box-shadow:0 12px 30px -12px #d9b58caa}
+.btn.line{color:#f6f0e8;box-shadow:inset 0 0 0 1px #f6f0e866}
+.btn.navy{background:var(--btn);color:var(--btnInk)}
+.btn.wab{background:#1faa59;color:#fff}.btn.wab[aria-disabled=true]{opacity:.5}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+/* hero */
+.hero{position:relative;background:radial-gradient(90% 80% at 70% 40%,#fdf9f3 0,#f1e7d8 45%,#ebdfcc 100%);color:#f6f0e8;overflow:hidden;padding-block:clamp(40px,5vw,72px)}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);align-items:center}
+.hero h1{font:600 clamp(48px,7vw,92px)/.98 "Cormorant Garamond",serif}
+.hero h1 em{font-style:italic;color:var(--bz2)}
+.hero p{color:#6f6256;font-size:17px;max-width:44ch;margin:22px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px;padding-top:24px;border-top:1px solid #f6f0e82a;max-width:520px}
+.facts b{display:block;font:600 26px "Cormorant Garamond",serif;color:var(--bz2)}
+.facts span{font-size:13px;color:#8a7b6c}
+.stage{position:relative;height:clamp(420px,52vw,600px);perspective:1400px;cursor:grab;touch-action:pan-y;user-select:none}
+.stage:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:60%;width:0;height:0;transform-style:preserve-3d}
+.ring figure{position:absolute;margin:0;width:var(--cw);height:calc(var(--cw)*1.25);left:calc(var(--cw)/-2);top:calc(var(--cw)*-.625);border-radius:18px;overflow:hidden;backface-visibility:hidden;box-shadow:0 30px 60px -20px #000c;border:1px solid #d9b58c55}
+.ring figure img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ring figure::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#ffffff26,transparent 40%,#2e262055)}
+.medal{position:absolute;left:50%;top:2%;width:clamp(110px,13vw,160px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffaf3,#efe3d1 60%,#cdb391);box-shadow:0 0 0 6px #d9b58c33,0 0 80px #d9b58c55,inset 0 -10px 20px #b0805a55;display:grid;place-items:center;z-index:2}
+.medal img{width:82%}
+.floor{position:absolute;left:50%;bottom:4%;width:80%;height:60px;translate:-50% 0;background:radial-gradient(closest-side,#d9b58c40,transparent);filter:blur(6px)}
+.hint{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:13px;color:#8a7b6c}
+@media (prefers-reduced-motion:no-preference){.medal{animation:coin 9s ease-in-out infinite}}
+@keyframes coin{0%,100%{transform:rotateY(-18deg)}50%{transform:rotateY(18deg)}}
+.marq{background:linear-gradient(90deg,var(--bz),var(--bz2),var(--bz));color:#2e2620;overflow:hidden;white-space:nowrap;font:italic 600 20px "Cormorant Garamond",serif}
+.marq div{display:inline-flex;gap:48px;padding:14px 24px;animation:mq 30s linear infinite}
+.marq.top{font-size:16px;position:relative;z-index:41}.marq.top div{padding:7px 24px;gap:40px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marq div{animation:none}}
+/* collection */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.head p{color:var(--soft);max-width:46ch;margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;position:relative;z-index:3}
+.filters button,.pill{min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true],.pill[aria-pressed=true]{background:var(--bz2);border-color:var(--bz2);color:#2e2620}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px;perspective:1200px}
+.card{position:relative;border-radius:22px;background:var(--card);border:1px solid var(--line);transform-style:preserve-3d;transition:transform .2s ease-out,box-shadow .3s}
+.card:hover{box-shadow:0 40px 70px -35px #2e262099}
+.card .ph{position:relative;display:block;aspect-ratio:4/5;border-radius:22px 22px 0 0;overflow:hidden;transform:translateZ(14px)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.05)}
+.glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),#ffffff55,transparent 55%);opacity:0;transition:opacity .3s}
+.card:hover .glare{opacity:1}
+.chip{position:absolute;top:14px;left:14px;background:#2e2620cc;color:#f6f0e8;backdrop-filter:blur(6px);padding:5px 12px;border-radius:99px;font-size:13px}
+.chip.out{left:auto;right:14px;background:#7a1f2bdd}
+.cb{padding:18px 20px 20px;transform:translateZ(10px)}
+.cb h3{font:600 23px "Cormorant Garamond",serif}
+.cb h3 a{text-decoration:none}
+.cb p{margin:4px 0 10px;color:var(--soft);font-size:14px}
+.price{font:600 20px Manrope,sans-serif;color:var(--bz)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.row>*{flex:1 1 auto;min-height:44px;border-radius:99px;font:600 14px Manrope,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0 14px}
+.add{background:var(--btn);color:var(--btnInk)!important;border:0}
+.ask{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--soft);margin-top:20px}
+/* boutique */
+.shop{background:var(--navy);color:#f6f0e8;overflow:hidden}
+.shop .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.shop p{color:#6f6256;max-width:46ch}
+.panels{position:relative;height:clamp(420px,48vw,560px);perspective:1200px}
+.panels .pn{position:absolute;width:52%;aspect-ratio:9/16;border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -30px #000;border:1px solid #d9b58c44;transition:transform .2s ease-out}
+.panels .pn img{width:100%;height:100%;object-fit:cover}
+.pn.a{left:2%;top:0;transform:rotateY(18deg) rotateZ(-2deg)}
+.pn.b{right:2%;top:10%;transform:rotateY(-18deg) rotateZ(2deg)}
+.pn small{position:absolute;bottom:12px;left:12px;background:#2e2620cc;padding:5px 12px;border-radius:99px;font-size:13px}
+.list{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:12px}
+.list li{display:flex;gap:12px;align-items:center}
+.list i{flex:none;width:28px;height:28px;border-radius:50%;background:#d9b58c26;display:grid;place-items:center;color:var(--bz2);font-style:normal;font-size:14px}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.vi{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.vi .ic{width:48px;height:48px;border-radius:14px;background:#b0805a1f;display:grid;place-items:center;margin-bottom:16px;color:var(--bz)}
+.vi small{display:block;color:var(--soft);font-size:13px}
+.vi b{font:600 24px "Cormorant Garamond",serif;display:block;margin:2px 0 8px}
+/* product page */
+.crumbs{font-size:14px;color:var(--soft);margin-bottom:24px;display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.pp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.gal{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;perspective:1400px}
+.thumbs{display:grid;gap:10px;align-content:start}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:none;aspect-ratio:4/5}
+.thumbs button[aria-pressed=true]{border-color:var(--bz)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.main{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 50px 90px -45px #2e2620aa;transition:transform .2s ease-out;background:var(--card)}
+.main img{width:100%;height:100%;object-fit:cover}
+.info h1{font:600 clamp(38px,4.5vw,58px)/1 "Cormorant Garamond",serif;margin:6px 0 14px}
+.info .price{font-size:28px}
+.stock{display:flex;align-items:center;gap:8px;font-size:14px;margin:12px 0 18px}
+.stock i{width:9px;height:9px;border-radius:50%;background:#2f9e6a}
+.stock.low i{background:#d39b2a}.stock.no i{background:#b4373f}
+.info .desc{color:var(--soft);max-width:52ch}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.qty button{width:46px;height:48px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--ink)}
+.qty output{min-width:34px;text-align:center;font-weight:700}
+.buy{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:22px 0}
+.perks{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:20px;margin-top:8px;list-style:none;padding-left:0}
+.perks li{display:flex;gap:12px;align-items:center;font-size:15px}
+.perks svg{flex:none;color:var(--bz)}
+.rel{margin-top:clamp(48px,6vw,88px)}
+.rel .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+/* cart */
+.cart{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,30px)}
+.ci{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ci:last-child{border-bottom:0}
+.ci img{width:72px;height:90px;object-fit:cover;border-radius:12px}
+.ci h3{font:600 20px "Cormorant Garamond",serif}
+.ci .rm{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:13px;min-height:32px;padding:0}
+.ci .qty button{width:36px;height:38px;font-size:17px}
+.sum{display:grid;gap:8px;margin-top:16px}
+.sum div{display:flex;justify-content:space-between}
+.sum .t{font-weight:700;font-size:19px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:16px Manrope,sans-serif;min-height:50px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.err{margin:0;color:#c2414b;font-size:14px;min-height:1em}
+.empty{text-align:center;padding:40px 10px;color:var(--soft)}
+.ok{max-width:640px;margin:0 auto;text-align:center}
+.ok .seal{width:96px;height:96px;margin:0 auto 22px;border-radius:50%;background:linear-gradient(135deg,var(--bz2),var(--bz));display:grid;place-items:center;color:#2e2620}
+.ok .box{text-align:start;margin:26px 0}
+.btn.red{background:#b4373f;color:#fff}
+.ord{display:grid;gap:12px}.oh{display:flex;justify-content:space-between;align-items:start;gap:12px}.oh .meta{font-size:13px;color:var(--soft)}
+.st{display:inline-block;padding:5px 12px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}.st-ok{background:#2f9e6a22;color:light-dark(#1f7e50,#7fd9aa)}.st-ko{background:#b4373f22;color:light-dark(#b4373f,#ff9aa2)}
+.oi{list-style:none;margin:0;padding:0;display:grid;gap:8px}.oi li{display:flex;gap:10px;align-items:center}.oi img{width:40px;height:50px;object-fit:cover;border-radius:8px}.oi span{flex:1}
+.of{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}.of .btn{min-height:44px}
+dialog#cxd{border:0;border-radius:22px;padding:0;width:min(520px,92vw);background:var(--card);color:var(--ink)}dialog#cxd::backdrop{background:#2e2620aa}.dlg{padding:24px}
+/* menu mobile */
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:0;background:transparent;color:#2e2620;box-shadow:inset 0 0 0 1px #d9c9b4;cursor:pointer;place-items:center;flex:none;margin-left:auto}
+.drawer{position:fixed;inset:0;z-index:70;visibility:hidden}
+.drawer.open{visibility:visible}
+.drawer .ov{position:absolute;inset:0;background:#2e262099;opacity:0;transition:opacity .3s}
+.drawer.open .ov{opacity:1}
+.drawer aside{position:absolute;top:0;right:0;bottom:0;width:min(330px,86vw);background:var(--ivory);color:#2e2620;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px -20px #0006;overflow-y:auto}
+.drawer.open aside{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #e6dccd}
+.dh button{width:44px;height:44px;border-radius:50%;border:0;background:#2e26200f;font-size:22px;cursor:pointer;color:#2e2620}
+.dnav{display:grid;padding:10px 8px}
+.dnav a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px;border-radius:14px;text-decoration:none;font-weight:600;font-size:17px}
+.dnav a:hover,.dnav a:focus-visible{background:#2e26200d}
+.dnav .lbl{font:italic 600 18px "Cormorant Garamond",serif;color:var(--bz);padding:14px 14px 4px}
+.dnav .sub a{font-weight:500;font-size:16px;padding:11px 14px 11px 22px}
+.dnav .sub small{color:#8a8f9e;font-weight:500}
+@media(max-width:900px){nav ul{display:none}.burger{display:grid}.cartb.mo{display:none!important}}
+/* collections */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;perspective:1200px}
+.ctile{position:relative;display:block;aspect-ratio:4/5;border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;background:#2e2620;transform-style:preserve-3d;transition:transform .2s ease-out,box-shadow .3s}
+.ctile:hover{box-shadow:0 40px 70px -35px #2e2620aa}
+.ctile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.ctile:hover img{transform:scale(1.06)}
+.ctile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#2e2620cc)}
+.ctile .ct{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
+.ctile h3{font:600 28px/1.05 "Cormorant Garamond",serif;color:#fff}
+.ctile span{display:inline-flex;margin-top:8px;font-size:14px;background:#ffffff26;backdrop-filter:blur(6px);padding:4px 12px;border-radius:99px}
+.ctile.all{background:linear-gradient(150deg,#d9b58c,#b0805a)}
+.ctile.all::after{display:none}
+.ctile.all .ct{top:50%;bottom:auto;translate:0 -50%;text-align:center;color:#2e2620}
+.ctile.all h3{color:#2e2620}
+.ctile.all span{background:#2e262020;color:#2e2620}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px;margin:0 0 28px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 22px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;color:#2e2620;background:linear-gradient(135deg,#f1dcbd,#d9b58c 55%,#c89a6c);box-shadow:inset 0 1px 0 #ffffff70,0 6px 16px -10px #b0805a;opacity:.82;transition:opacity .25s,transform .25s,box-shadow .25s}
+.chips a:hover{opacity:1;transform:translateY(-1px)}
+.chips a[aria-current=page]{opacity:1;background:linear-gradient(135deg,#f6e3c4,#d9b58c 45%,#b0805a);box-shadow:inset 0 1px 0 #ffffff90,0 0 0 2px var(--bg),0 0 0 3.5px #d9b58c,0 12px 26px -12px #d9b58c}
+.chead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.chead p{margin:0;color:var(--soft)}
+@media(max-width:600px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ctile{border-radius:18px}.ctile h3{font-size:21px}.ctile .ct{left:12px;right:12px;bottom:12px}.ctile span{font-size:12px}}
+/* fond royal + poussière dorée sur tout le site */
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(110% 70% at 75% 0%,#fdf9f3 0,#f1e7d8 38%,#efe4d3 70%,#2e2620 100%)}
+.bgfx::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 15% 100%,#d9b58c1f,transparent 70%),radial-gradient(40% 30% at 90% 60%,#d9b58c14,transparent 70%)}
+#pdust{position:absolute;inset:0;width:100%;height:100%}
+.hero{background:transparent!important}
+.card,.box,.vi,.qty,.ord{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card:hover{box-shadow:0 40px 70px -35px #5a4632ee}
+.price,.eb{color:var(--bz2)!important}
+input,select,textarea{background:rgba(255,255,255,.07)!important;border-color:var(--line)!important;color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#7a6c5f99}
+select option{color:#2e2620}
+.ask,.btn.ghost{color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--line)}
+dialog#cxd{background:#fbf7f0!important}
+.shop{background:rgba(235,223,204,.55)!important}
+footer{background:#2e2620!important}
+/* bande fêtes / promo (rouge luxe) */
+.promo{position:relative;z-index:42;display:block;overflow:hidden;white-space:nowrap;text-decoration:none;color:#f3d9a6;background:linear-gradient(90deg,#4d0812,#8c0f24 22%,#b3142f 50%,#8c0f24 78%,#4d0812);border-bottom:1px solid #d9b58c66;box-shadow:inset 0 1px 0 #ffffff1a}
+.promo::before,.promo::after{content:"";position:absolute;top:0;bottom:0;width:48px;z-index:2;pointer-events:none}
+.promo::before{left:0;background:linear-gradient(90deg,#4d0812,transparent)}.promo::after{right:0;background:linear-gradient(270deg,#4d0812,transparent)}
+.promo .pt{display:inline-flex;align-items:center;gap:34px;padding:9px 24px;font:italic 600 17px "Cormorant Garamond",serif;letter-spacing:.01em;animation:mqr 36s linear infinite}
+.promo .pt b{font:700 12px Manrope,sans-serif;font-style:normal;color:#4d0812;background:linear-gradient(135deg,#f6e3c4,#d9b58c 50%,#b0805a);padding:3px 10px;border-radius:99px;box-shadow:inset 0 1px 0 #ffffff90}
+.promo .pt i{font-style:normal;color:#d9b58c;font-size:13px}
+.promo .sheen{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 40%,#f3d9a640 50%,transparent 60%);background-size:250% 100%;animation:sheen 5s ease-in-out infinite}
+@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes sheen{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
+@media (prefers-reduced-motion:reduce){.promo .pt,.promo .sheen{animation:none}}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:#2e2620;color:#f6f0e8;padding:12px 20px;border-radius:99px;z-index:60;box-shadow:0 12px 30px -10px #0008;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+footer{background:#2e2620;color:#8a7b6c;font-size:14px;padding:36px max(5vw,16px)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .brand{color:#f6f0e8}
+footer .brand img{background:#f6f0e8;border-radius:50%;padding:3px}
+footer a{color:#8a7b6c}
+.wa{position:fixed;right:18px;bottom:18px;z-index:50;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px #0009}
+@media(max-width:900px){.hero .wrap,.shop .wrap,.pp,.cart{grid-template-columns:minmax(0,1fr)}.vgrid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ord summary{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.ord summary .hide{display:none}.od{grid-template-columns:minmax(0,1fr)}
+ .prow{grid-template-columns:56px minmax(0,1fr) minmax(0,1fr)}.prow .nm{grid-column:2/-1}}
+@media(max-width:600px){nav ul{display:none}.cartb.mo{display:grid}.two{grid-template-columns:minmax(0,1fr)}.facts{gap:10px}.facts b{font-size:21px}.grid,.rel .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cb{padding:12px}.cb h3{font-size:18px}.cb p{display:none}.row{flex-direction:column}.chip{font-size:11px;top:8px;left:8px}.chip.out{right:8px}
+ .gal{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:repeat(4,minmax(0,1fr));order:2}.price{font-size:17px}}
+/* ===== Thème beige luxe (toute l'app) ===== */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--ink:#2e2620;--soft:#7a6c5f;--line:rgba(184,146,95,.32);--card:rgba(255,252,247,.82);--btn:#2e2620;--btnInk:#f6f0e7;--bz:#a8804f;--bz2:#d4b383}
+body{background:#f6f0e7}
+.bgfx{background:radial-gradient(120% 75% at 80% 0%,#fffaf2 0,#f6eee2 42%,#efe4d3 78%,#e8dac5 100%)!important}
+.bgfx::after{background:radial-gradient(55% 40% at 10% 100%,#d4b38333,transparent 70%),radial-gradient(40% 30% at 95% 55%,#d4b38326,transparent 70%)!important}
+.hero,.shop{color:var(--ink)!important}
+.hero p,.shop p,.hint{color:var(--soft)!important}
+.hero h1 em,.facts b{color:#a8804f!important}
+.facts{border-top-color:rgba(184,146,95,.35)!important}.facts span{color:var(--soft)!important}
+.btn.line{color:var(--ink)!important;box-shadow:inset 0 0 0 1px rgba(46,38,32,.3)!important}
+.price,.eb{color:#9c7544!important}
+.list i{background:#b8925f22!important;color:#9c7544!important}
+.card,.box,.vi{box-shadow:0 18px 40px -28px rgba(80,55,30,.35)}
+.card:hover{box-shadow:0 40px 70px -35px rgba(80,55,30,.45)!important}
+.shop{background:rgba(233,220,198,.5)!important;border-block:1px solid rgba(184,146,95,.2)}
+.pn small{background:rgba(46,38,32,.7)!important;color:#f6f0e7}
+input,select,textarea{background:#fffdf9!important;color:var(--ink)!important}
+input::placeholder,textarea::placeholder{color:#a89a8a!important}
+.ask,.btn.ghost{color:var(--ink)!important;box-shadow:inset 0 0 0 1px rgba(46,38,32,.25)!important}
+footer{background:#2e2620!important;color:#d8ccbc!important}footer a{color:#e8dcc8!important}
+.ring figure{border-color:#d4b38399!important;box-shadow:0 30px 60px -24px rgba(70,45,20,.5)!important}
+.medal{box-shadow:0 0 0 6px #d4b38333,0 0 80px #d4b38377,inset 0 -10px 20px #a8804f55!important}
+.st-ok{color:#2f7d55!important}.st-ko{color:#a3313a!important}
+/* fond continu jusqu'en bas (barre Safari iPhone) */
+html{background:#ebdfcc}
+.bgfx{bottom:-160px!important;height:auto}
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"><canvas id="pdust"></canvas></div>
+<a class="promo" id="promo" href="#collection" hidden aria-label="Promo de fin d'année"><span class="sheen" aria-hidden="true"></span><div class="pt" id="pt"></div></a>
+<div class="marq top" aria-hidden="true"><div id="mq"></div></div>
+<nav aria-label="Menu principal"><div class="wrap">
+ <a class="brand" href="#accueil"><img src="img/logo.png" alt="Logo Rawan Luxury Boutique"><span>Rawan<small>Luxury Boutique</small></span></a>
+ <ul><li><a href="#collection">Collections</a></li><li><a href="#boutique">La boutique</a></li><li><a href="#contact">Contact</a></li><li><a href="#commandes">Mes commandes</a></li></ul>
+ <button class="burger" type="button" id="burger" aria-label="Ouvrir le menu" aria-controls="drawer" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+ <a class="cartb mo" href="#commandes" aria-label="Mes commandes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></a>
+ <a class="cartb" href="#panier" aria-label="Panier"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b id="cc" hidden>0</b></a>
+</div></nav>
+<div class="drawer" id="drawer" aria-hidden="true"><div class="ov" data-close></div>
+ <aside role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="dh"><a class="brand" href="#accueil" data-close><img src="img/logo.png" alt=""><span>Rawan<small>Luxury Boutique</small></span></a><button type="button" data-close aria-label="Fermer le menu">×</button></div>
+  <div class="dnav">
+   <a href="#accueil" data-close>Accueil</a>
+   <div class="lbl">Collections</div>
+   <div class="sub" id="dcols"></div>
+   <a href="#boutique" data-close>La boutique</a>
+   <a href="#contact" data-close>Contact</a>
+   <a href="#commandes" data-close>Mes commandes</a>
+   <a href="#panier" data-close>Mon panier <small id="dcc"></small></a>
+  </div>
+ </aside>
+</div>
+
+<main>
+<!-- HOME -->
+<div id="v-home">
+<header class="hero" id="accueil">
+ <canvas id="dust" aria-hidden="true"></canvas>
+ <div class="wrap band" style="padding-block:0">
+  <div>
+   <span class="eb">Maison de sacs · Sala Al Jadida</span>
+   <h1>L'élégance <em>se porte</em> au bras.</h1>
+   <p>Sacs à main, cabas, vanity et bagages sélectionnés avec soin. Commandez en ligne en quelques clics, livrés partout au Maroc, payés à la livraison.</p>
+   <div class="cta"><a class="btn gold" href="#collection">Découvrir la collection</a><a class="btn line" href="#panier">Mon panier</a></div>
+   <div class="facts"><div><b>35 DH</b><span>Livraison partout au Maroc</span></div><div><b>À la livraison</b><span>Paiement</span></div><div><b>Boutique</b><span>Sala Al Jadida</span></div></div>
+  </div>
+  <div class="stage" id="stage" aria-label="Carrousel 3D des produits, faites glisser pour tourner" role="img">
+   <div class="floor"></div><div class="ring" id="ring"></div>
+   <div class="medal"><img src="img/logo.png" alt=""></div>
+   <span class="hint">Glissez pour faire tourner</span>
+  </div>
+ </div>
+</header>
+<section class="band" id="collection"><div class="wrap">
+ <div class="head"><div><span class="eb">Nos univers</span><h2>Les collections</h2></div><p>Choisissez une collection pour découvrir toutes ses pièces, en photos réelles de la boutique.</p></div>
+ <div class="cgrid" id="cgrid"></div>
+</div></section>
+<section class="band shop" id="boutique"><div class="wrap">
+ <div class="panels" id="panels">
+  <div class="pn a"><img src="img/s23.jpg" alt="Façade de la boutique Rawan Luxury" loading="lazy"><small>La façade</small></div>
+  <div class="pn b"><img src="img/s24.jpg" alt="Intérieur de la boutique" loading="lazy"><small>L'intérieur</small></div>
+ </div>
+ <div>
+  <span class="eb">Notre maison</span>
+  <h2>Une boutique pensée comme un écrin.</h2>
+  <p>À Sala Al Jadida, nos vitrines lumineuses présentent chaque pièce comme un bijou. Prenez le temps de toucher les matières et de choisir le sac qui vous ressemble.</p>
+  <ul class="list"><li><i>✦</i>Nouveaux arrivages réguliers</li><li><i>✦</i>Conseil personnalisé sur place</li><li><i>✦</i>Coffrets cadeaux élégants</li></ul>
+  <a class="btn gold" href="https://maps.app.goo.gl/Pa3LyDxgA8toRcEV6">Itinéraire Google Maps</a>
+ </div>
+</div></section>
+<section class="band" id="contact"><div class="wrap vgrid">
+ <div class="vi"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div><small>Boutique</small><b>Sala Al Jadida</b><a href="https://maps.app.goo.gl/Pa3LyDxgA8toRcEV6">Ouvrir dans Google Maps</a></div>
+ <div class="vi"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><small>Téléphone et WhatsApp</small><b>0779 44 14 76</b><a href="https://wa.me/212779441476">Écrire sur WhatsApp</a></div>
+ <div class="vi"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></div><small>Instagram</small><b>@rawan_luxury1</b><a href="https://www.instagram.com/rawan_luxury1/">Voir le compte</a></div>
+</div></section>
+</div>
+
+<!-- COLLECTION -->
+<section class="band" id="v-coll" hidden><div class="wrap">
+ <div class="crumbs"><a href="#accueil">Accueil</a><span>›</span><a href="#collection">Collections</a><span>›</span><span id="ccrumb"></span></div>
+ <div class="chead"><div><span class="eb">Collection</span><h2 id="ctitle"></h2></div><p id="ccount"></p></div>
+ <div class="chips" id="chips" role="navigation" aria-label="Autres collections"></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<!-- PRODUCT -->
+<section class="band" id="v-prod" hidden><div class="wrap" id="prod"></div></section>
+
+<!-- CART -->
+<section class="band" id="v-cart" hidden><div class="wrap">
+ <div class="crumbs"><a href="#collection">Collection</a><span>›</span><span>Panier</span></div>
+ <h2 style="margin-bottom:28px">Mon panier</h2>
+ <div class="cart">
+  <div class="box"><div id="lines"></div><div class="sum" id="sum"></div></div>
+  <div class="box">
+   <h3 style="font:600 28px 'Cormorant Garamond',serif;margin-bottom:6px">Livraison & paiement</h3>
+   <p style="color:var(--soft);margin:0 0 18px;font-size:15px">Paiement en espèces à la livraison. Nous vous appelons pour confirmer.</p>
+   <form id="f" novalidate>
+    <div class="two"><label for="n">Nom complet<input id="n" autocomplete="name"></label><label for="t">Téléphone<input id="t" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></label></div>
+    <div class="two"><label for="v">Ville<input id="v" autocomplete="address-level2"></label><label for="m">Mode<select id="m"><option value="liv">Livraison à domicile (35 DH)</option><option value="ret">Retrait en boutique (gratuit)</option></select></label></div>
+    <label for="a">Adresse<textarea id="a" autocomplete="street-address" placeholder="Quartier, rue, numéro"></textarea></label>
+    <label for="no">Note (facultatif)<input id="no" placeholder="Couleur, horaire de livraison…"></label>
+    <p class="err" id="err" role="alert"></p>
+    <a class="btn wab" id="sb" href="https://wa.me/212779441476"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Confirmer la commande sur WhatsApp</a><p style="margin:0;font-size:13px;color:var(--soft);text-align:center">WhatsApp s'ouvre avec votre commande prête : il suffit d'appuyer sur Envoyer.</p>
+   </form>
+  </div>
+ </div>
+</div></section>
+
+<!-- ORDERS -->
+<section class="band" id="v-orders" hidden><div class="wrap" style="max-width:860px">
+ <div class="crumbs"><a href="#accueil">Accueil</a><span>›</span><span>Mes commandes</span></div>
+ <h2 style="margin-bottom:10px">Mes commandes</h2>
+ <p style="color:var(--soft);margin:0 0 24px">Les commandes passées depuis cet appareil. Vous pouvez demander l'annulation d'une commande : le message part directement sur WhatsApp à la boutique.</p>
+ <div id="olist" style="display:grid;gap:16px"></div>
+</div></section>
+<dialog id="cxd" aria-labelledby="cxh"><div class="dlg">
+ <h3 id="cxh" style="font:600 28px 'Cormorant Garamond',serif">Annuler la commande ?</h3>
+ <p id="cxt" style="margin:8px 0 4px;font-weight:600"></p>
+ <p style="color:var(--soft);margin:0 0 20px;font-size:15px">WhatsApp s'ouvre avec votre demande d'annulation prête : appuyez sur Envoyer pour la transmettre à la boutique.</p>
+ <div class="cta" style="justify-content:flex-end"><button class="btn ghost" type="button" id="cxno">Garder ma commande</button><a class="btn red" id="cxgo" href="#">Oui, annuler sur WhatsApp</a></div>
+</div></dialog>
+<!-- THANKS -->
+<section class="band" id="v-ok" hidden><div class="wrap ok" id="okc"></div></section>
+
+</main>
+
+<footer><div class="wrap">
+ <span class="brand"><img src="img/logo.png" alt=""><span>Rawan<small style="color:#8a7b6c">Luxury Boutique</small></span></span>
+ <span>Sacs à main · Cabas · Vanity · Bagages — Sala Al Jadida, Maroc</span>
+ <span>© <span id="y"></span> Rawan Luxury · <a href="#commandes">Mes commandes</a></span>
+</div></footer>
+<a class="wa" href="https://wa.me/212779441476" aria-label="WhatsApp 0779 44 14 76"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg></a>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---------- data ---------- */
+const SEED=[{"id": "mini-sac-polochon-monogramme", "name": "Mini sac polochon monogramme", "cat": "Sacs à main", "desc": "Petit sac polochon en toile enduite imprimée monogramme, finitions en cuir naturel, double poignée, cadenas et porte-clé. Se porte à la main ou à l'épaule avec sa bandoulière amovible.", "price": 0, "stock": 10, "img": "img/products/rl00.jpg", "imgs": ["img/products/rl00.jpg", "img/products/rl01.jpg", "img/products/rl02.jpg", "img/products/rl03.jpg", "img/products/rl04.jpg"], "on": true}, {"id": "pochette-vanity-cuir-graine-cognac", "name": "Pochette vanity cuir grainé — Cognac", "cat": "Pochettes vanity", "desc": "Pochette vanity structurée en cuir grainé cognac, poignée ronde surpiquée et zip à tirette métallique. Assez grande pour le téléphone, le portefeuille et la trousse de maquillage.", "price": 0, "stock": 10, "img": "img/products/rl07.jpg", "imgs": ["img/products/rl07.jpg", "img/products/rl09.jpg", "img/products/rl32.jpg", "img/products/rl40.jpg"], "on": true}, {"id": "pochette-vanity-cuir-graine-bordeaux", "name": "Pochette vanity cuir grainé — Bordeaux", "cat": "Pochettes vanity", "desc": "Vanity en cuir grainé bordeaux profond, poignée sur le dessus et fermeture éclair dorée. Une teinte élégante qui se porte toute l'année.", "price": 0, "stock": 10, "img": "img/products/rl12.jpg", "imgs": ["img/products/rl12.jpg", "img/products/rl13.jpg", "img/products/rl18.jpg", "img/products/rl20.jpg"], "on": true}, {"id": "pochette-vanity-cuir-graine-noir", "name": "Pochette vanity cuir grainé — Noir", "cat": "Pochettes vanity", "desc": "L'indispensable : vanity en cuir grainé noir, lignes nettes, poignée fine et zip doré. S'accorde avec toutes les tenues, du jour au soir.", "price": 0, "stock": 10, "img": "img/products/rl14.jpg", "imgs": ["img/products/rl14.jpg", "img/products/rl15.jpg", "img/products/rl19.jpg", "img/products/rl24.jpg", "img/products/rl33.jpg"], "on": true}, {"id": "pochette-vanity-cuir-graine-bleu-nuit", "name": "Pochette vanity cuir grainé — Bleu nuit", "cat": "Pochettes vanity", "desc": "Vanity en cuir grainé bleu nuit, poignée assortie et fermeture éclair dorée. Une alternative raffinée au noir.", "price": 0, "stock": 10, "img": "img/products/rl08.jpg", "imgs": ["img/products/rl08.jpg", "img/products/rl22.jpg", "img/products/rl25.jpg"], "on": true}, {"id": "pochette-vanity-cuir-graine-chocolat", "name": "Pochette vanity cuir grainé — Chocolat", "cat": "Pochettes vanity", "desc": "Vanity en cuir grainé chocolat, finitions soignées et zip à tirette. Une couleur chaude et intemporelle.", "price": 0, "stock": 10, "img": "img/products/rl10.jpg", "imgs": ["img/products/rl10.jpg", "img/products/rl11.jpg", "img/products/rl29.jpg", "img/products/rl39.jpg"], "on": true}, {"id": "pochette-vanity-cuir-graine-beige-sable", "name": "Pochette vanity cuir grainé — Beige sable", "cat": "Pochettes vanity", "desc": "Vanity en cuir grainé beige sable, poignée ton sur ton et zip métallique. La teinte neutre qui illumine les tenues d'été comme d'hiver.", "price": 0, "stock": 10, "img": "img/products/rl05.jpg", "imgs": ["img/products/rl05.jpg", "img/products/rl21.jpg", "img/products/rl23.jpg", "img/products/rl27.jpg", "img/products/rl28.jpg", "img/products/rl30.jpg"], "on": true}, {"id": "pochette-vanity-cuir-graine-creme", "name": "Pochette vanity cuir grainé — Crème", "cat": "Pochettes vanity", "desc": "Vanity en cuir grainé crème très doux, poignée assortie et fermeture éclair. Lumineuse et chic, idéale pour les occasions.", "price": 0, "stock": 10, "img": "img/products/rl06.jpg", "imgs": ["img/products/rl06.jpg", "img/products/rl16.jpg", "img/products/rl17.jpg", "img/products/rl26.jpg"], "on": true}, {"id": "pochette-vanity-cuir-graine-gris-taupe", "name": "Pochette vanity cuir grainé — Gris taupe", "cat": "Pochettes vanity", "desc": "Vanity en cuir grainé gris taupe avec zip argenté. Une nuance discrète et moderne.", "price": 0, "stock": 10, "img": "img/products/rl31.jpg", "imgs": ["img/products/rl31.jpg", "img/products/rl47.jpg"], "on": true}, {"id": "pochette-vanity-effet-autruche-noir", "name": "Pochette vanity effet autruche — Noir", "cat": "Effet autruche", "desc": "Vanity en cuir effet autruche noir, poignée sur le dessus et zip doré. Le relief de la peau donne une allure précieuse.", "price": 0, "stock": 10, "img": "img/products/rl34.jpg", "imgs": ["img/products/rl34.jpg", "img/products/rl35.jpg"], "on": true}, {"id": "pochette-vanity-effet-autruche-camel", "name": "Pochette vanity effet autruche — Camel", "cat": "Effet autruche", "desc": "Vanity en cuir effet autruche camel, zip à tirette et poignée assortie. Une texture luxueuse dans une teinte facile à porter.", "price": 0, "stock": 10, "img": "img/products/rl36.jpg", "imgs": ["img/products/rl36.jpg", "img/products/rl37.jpg", "img/products/rl45.jpg", "img/products/rl46.jpg"], "on": true}, {"id": "pochette-vanity-effet-autruche-bordeaux", "name": "Pochette vanity effet autruche — Bordeaux", "cat": "Effet autruche", "desc": "Vanity en cuir effet autruche bordeaux, finitions dorées. Une pièce forte qui twiste une tenue simple.", "price": 0, "stock": 10, "img": "img/products/rl38.jpg", "imgs": ["img/products/rl38.jpg", "img/products/rl51.jpg", "img/products/rl52.jpg"], "on": true}, {"id": "pochette-vanity-effet-autruche-bleu-jean", "name": "Pochette vanity effet autruche — Bleu jean", "cat": "Effet autruche", "desc": "Vanity en cuir effet autruche bleu jean, zip doré et poignée assortie. Une couleur rare et lumineuse.", "price": 0, "stock": 10, "img": "img/products/rl41.jpg", "imgs": ["img/products/rl41.jpg", "img/products/rl42.jpg", "img/products/rl49.jpg", "img/products/rl50.jpg"], "on": true}, {"id": "pochette-vanity-effet-autruche-creme", "name": "Pochette vanity effet autruche — Crème", "cat": "Effet autruche", "desc": "Vanity en cuir effet autruche crème, zip argenté. Douce, claire et très élégante.", "price": 0, "stock": 10, "img": "img/products/rl43.jpg", "imgs": ["img/products/rl43.jpg", "img/products/rl44.jpg"], "on": true}, {"id": "pochette-vanity-effet-autruche-rose-poudre", "name": "Pochette vanity effet autruche — Rose poudré", "cat": "Effet autruche", "desc": "Vanity en cuir effet autruche rose poudré, zip doré. Une touche féminine et raffinée.", "price": 0, "stock": 10, "img": "img/products/rl53.jpg", "imgs": ["img/products/rl53.jpg", "img/products/rl54.jpg"], "on": true}, {"id": "pochette-vanity-effet-autruche-chocolat", "name": "Pochette vanity effet autruche — Chocolat", "cat": "Effet autruche", "desc": "Vanity en cuir effet autruche chocolat, poignée assortie. Chaleureuse et sophistiquée.", "price": 0, "stock": 10, "img": "img/products/rl48.jpg", "imgs": ["img/products/rl48.jpg", "img/products/rl55.jpg"], "on": true}, {"id": "sac-seau-a-cadenas-camel", "name": "Sac seau à cadenas — Camel", "cat": "Sacs à main", "desc": "Sac seau en cuir grainé camel, fermeture à lanière et petit cadenas, clochette porte-clé. Spacieux et pratique au quotidien.", "price": 0, "stock": 10, "img": "img/products/rl56.jpg", "imgs": ["img/products/rl56.jpg", "img/products/rl73.jpg"], "on": true}, {"id": "sac-seau-a-cadenas-taupe", "name": "Sac seau à cadenas — Taupe", "cat": "Sacs à main", "desc": "Sac seau en cuir grainé taupe, fermeture à lanière et cadenas argenté. Une teinte neutre qui va avec tout.", "price": 0, "stock": 10, "img": "img/products/rl57.jpg", "imgs": ["img/products/rl57.jpg", "img/products/rl73.jpg"], "on": true}, {"id": "sac-seau-a-cadenas-noir", "name": "Sac seau à cadenas — Noir", "cat": "Sacs à main", "desc": "Sac seau en cuir grainé noir, fermeture à lanière et cadenas argenté. Classique, robuste et chic.", "price": 0, "stock": 10, "img": "img/products/rl58.jpg", "imgs": ["img/products/rl58.jpg", "img/products/rl73.jpg"], "on": true}, {"id": "sac-a-anse-rigide-bordeaux", "name": "Sac à anse rigide — Bordeaux", "cat": "Sacs à anse rigide", "desc": "Sac trapèze à anse rigide en cuir lisse bordeaux, fermoir doré à rabat et sangles latérales. L'élégance structurée pour les grandes occasions.", "price": 0, "stock": 10, "img": "img/products/rl61.jpg", "imgs": ["img/products/rl61.jpg", "img/products/rl60.jpg", "img/products/rl71.jpg"], "on": true}, {"id": "sac-a-anse-rigide-camel", "name": "Sac à anse rigide — Camel", "cat": "Sacs à anse rigide", "desc": "Sac trapèze à anse rigide en cuir lisse camel, fermoir doré. Une couleur lumineuse qui sublime les tenues.", "price": 0, "stock": 10, "img": "img/products/rl62.jpg", "imgs": ["img/products/rl62.jpg", "img/products/rl71.jpg"], "on": true}, {"id": "sac-a-anse-rigide-chocolat", "name": "Sac à anse rigide — Chocolat", "cat": "Sacs à anse rigide", "desc": "Sac trapèze à anse rigide en cuir lisse chocolat, fermoir doré à rabat. Intemporel et raffiné.", "price": 0, "stock": 10, "img": "img/products/rl64.jpg", "imgs": ["img/products/rl64.jpg", "img/products/rl63.jpg", "img/products/rl71.jpg"], "on": true}, {"id": "sac-a-anse-rigide-bleu-nuit", "name": "Sac à anse rigide — Bleu nuit", "cat": "Sacs à anse rigide", "desc": "Sac trapèze à anse rigide en cuir lisse bleu nuit, fermoir doré. Chic et discret, du bureau au dîner.", "price": 0, "stock": 10, "img": "img/products/rl66.jpg", "imgs": ["img/products/rl66.jpg", "img/products/rl65.jpg", "img/products/rl71.jpg"], "on": true}, {"id": "sac-seau-monogramme-a-cordon", "name": "Sac seau monogramme à cordon", "cat": "Sacs à main", "desc": "Sac seau en toile enduite imprimée monogramme, fermeture à cordon coulissant, anse rouge et finitions en cuir naturel.", "price": 0, "stock": 10, "img": "img/products/rl68.jpg", "imgs": ["img/products/rl68.jpg"], "on": true}, {"id": "sac-hobo-monogramme", "name": "Sac hobo monogramme", "cat": "Sacs à main", "desc": "Grand sac porté épaule en toile enduite monogramme, bandoulière en cuir naturel réglable, porte-nom et pochette intérieure assortie.", "price": 0, "stock": 10, "img": "img/products/rl59.jpg", "imgs": ["img/products/rl59.jpg", "img/products/rl67.jpg"], "on": true}, {"id": "mini-sac-polochon-en-daim-chocolat", "name": "Mini sac polochon en daim — Chocolat", "cat": "Sacs à main", "desc": "Petit sac polochon en daim chocolat, poignées en cuir noir et bandoulière. Une texture douce et tendance.", "price": 0, "stock": 10, "img": "img/products/rl69.jpg", "imgs": ["img/products/rl69.jpg"], "on": true}, {"id": "cabas-zippe-pochette-noir", "name": "Cabas zippé + pochette — Noir", "cat": "Cabas", "desc": "Grand cabas noir zippé, anses longues pour l'épaule, livré avec sa pochette assortie (plusieurs couleurs de pochette disponibles). Idéal pour le travail et les cours.", "price": 0, "stock": 10, "img": "img/products/rl70.jpg", "imgs": ["img/products/rl70.jpg", "img/products/rl74.jpg", "img/products/rl76.jpg"], "on": true}, {"id": "cabas-zippe-pochette-rose", "name": "Cabas zippé + pochette — Rose", "cat": "Cabas", "desc": "Grand cabas rose zippé, anses longues pour l'épaule, livré avec sa pochette bordeaux. Léger, pratique et coloré.", "price": 0, "stock": 10, "img": "img/products/rl72.jpg", "imgs": ["img/products/rl72.jpg"], "on": true}, {"id": "sac-seau-bandouliere-imprime", "name": "Sac seau bandoulière imprimé", "cat": "Sacs à main", "desc": "Sac seau porté épaule en toile imprimée avec finitions cuir, bandoulière réglable. Existe aussi en noir uni.", "price": 0, "stock": 10, "img": "img/products/rl75.jpg", "imgs": ["img/products/rl75.jpg"], "on": true}];
+const fromRow=r=>({id:String(r.id),name:r.name,cat:r.category,desc:r.description||"",price:+r.price,stock:+r.stock,img:r.image_url||"",imgs:(Array.isArray(r.images)&&r.images.length?r.images:[r.image_url]).filter(Boolean),on:r.online});
+const DELIV=+(window.RL_CONFIG?.delivery??35), PHONE=String(window.RL_CONFIG?.whatsapp||"212779441476");
+const CFG=window.RL_CONFIG||{};const LIVE=location.protocol!=="file:";
+let products=LIVE?[]:SEED.slice(), loading=LIVE, cur="Tout", qty=1, gi=0;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dh=n=>Number(n||0).toLocaleString("fr-MA")+" DH";
+const wa=t=>`https://wa.me/${PHONE}?text=`+encodeURIComponent(t);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let cart=ls.get("rl_cart",[]);
+const P=id=>products.find(p=>p.id===String(id));
+const imgOf=p=>{const u=String(p?.img||"");if(/^p\d+$/.test(u))return`img/${u}.jpg`;if(/^https:\/\//.test(u)||/^\/media\/[\w.-]+$/.test(u)||/^img\/(products\/)?[\w.-]+$/.test(u)||/^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(u))return u;return"img/logo.png"};
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2200)}
+
+/* ---------- cart ---------- */
+function saveCart(){ls.set("rl_cart",cart);const n=cart.reduce((s,x)=>s+x.q,0);const b=$("#cc");b.textContent=n;b.hidden=!n}
+const onAsk=p=>!(p.price>0);
+const priceTxt=p=>onAsk(p)?"Prix sur demande":dh(p.price);
+const askMsg=p=>wa("Salam Rawan Luxury, je voudrais le prix et la disponibilité de : "+p.name);
+function addCart(id,q=1){const p=P(id);if(!p||!p.on||p.stock<=0){toast("Article indisponible");return}if(onAsk(p)){toast("Prix sur demande : contactez-nous sur WhatsApp");return}const f=cart.find(x=>x.id===p.id);const nq=Math.min(p.stock,(f?.q||0)+q);f?f.q=nq:cart.push({id:p.id,q:nq});saveCart();toast("Ajouté au panier ✓")}
+
+/* ---------- home ---------- */
+const words=["Livraison 35 DH partout au Maroc","Paiement à la livraison","Commande en ligne","Boutique à Sala Al Jadida","Coffrets cadeaux"];
+{const P=CFG.promo||{};const pi=Array.isArray(P.items)&&P.items.length?P.items:["Bonne année 2027","Promo de fin d'année","Coffrets cadeaux de fêtes","Offres en boutique et en ligne","Livraison partout au Maroc"];
+ if(P.on!==false){const one=pi.map((t,k)=>`${k===0?'<b>✦ Fêtes</b>':''}<span>${esc(t)}</span><i>✦</i>`).join("");$("#pt").innerHTML=one+one;$("#promo").hidden=false;if(P.link&&/^#[\w-]+$/.test(P.link))$("#promo").href=P.link}}
+$("#mq").innerHTML=[...words,...words].map(w=>`<span>${w} ✦</span>`).join("");
+const ring=$("#ring"),stage=$("#stage");let RI=[];
+function buildRing(){const list=products.filter(p=>p.on&&p.img).slice(0,8);const src=list.length>=4?list.map(imgOf):["p7","p5","p4","p6","p3","p10","p11","p13"].map(k=>`img/${k}.jpg`);RI=src;ring.innerHTML=src.map(s=>`<figure><img src="${esc(s)}" alt="" draggable="false"></figure>`).join("");layout()}
+let rot=0,vel=reduce?0:.12,drag=false,lx=0,moved=0;
+function layout(){const w=stage.clientWidth,cw=Math.max(110,Math.min(190,w*.26));ring.style.setProperty("--cw",cw+"px");const r=Math.max(170,Math.min(330,w*.42));[...ring.children].forEach((f,i)=>f.style.transform=`rotateY(${i*360/RI.length}deg) translateZ(${r}px)`)}
+const roRing=new ResizeObserver(layout);roRing.observe(stage);buildRing();
+(function spin(){if(!drag)rot+=vel;ring.style.transform=`rotateX(-8deg) rotateY(${rot}deg)`;requestAnimationFrame(spin)})();
+stage.addEventListener("pointerdown",e=>{drag=true;lx=e.clientX;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;rot+=dx*.35;vel=reduce?0:(dx>0?.12:-.12)});
+stage.addEventListener("pointerup",()=>drag=false);stage.addEventListener("pointercancel",()=>drag=false);
+{const pc=$("#pdust"),px=pc.getContext("2d");let pp=[];
+ function ps(){pc.width=innerWidth*devicePixelRatio;pc.height=innerHeight*devicePixelRatio;pp=Array.from({length:Math.round(innerWidth/14)},()=>({x:Math.random()*pc.width,y:Math.random()*pc.height,r:(Math.random()*1.4+.3)*devicePixelRatio,s:Math.random()*.25+.05,a:Math.random()*6}))}
+ addEventListener("resize",ps);ps();
+ (function pd(){px.clearRect(0,0,pc.width,pc.height);for(const p of pp){p.y-=p.s*devicePixelRatio;p.a+=.008;if(p.y<0)p.y=pc.height;px.globalAlpha=.18+.3*Math.abs(Math.sin(p.a));px.fillStyle="#b8925f";px.beginPath();px.arc(p.x,p.y,p.r,0,7);px.fill()}if(!reduce)requestAnimationFrame(pd)})();}
+const cv=$("#dust"),cx=cv.getContext("2d");let pts=[];
+function size(){cv.width=cv.clientWidth*devicePixelRatio;cv.height=cv.clientHeight*devicePixelRatio;pts=Array.from({length:70},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:(Math.random()*1.6+.4)*devicePixelRatio,s:Math.random()*.3+.08,a:Math.random()}))}
+const roDust=new ResizeObserver(size);roDust.observe(cv);
+(function dust(){cx.clearRect(0,0,cv.width,cv.height);for(const p of pts){p.y-=p.s*devicePixelRatio;p.a+=.01;if(p.y<0)p.y=cv.height;cx.globalAlpha=.25+.35*Math.abs(Math.sin(p.a));cx.fillStyle="#b8925f";cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}if(!reduce)requestAnimationFrame(dust)})();
+
+let apiCols=null;
+const slug=s=>String(s).normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"c";
+function collections(){
+ const on=products.filter(p=>p.on),by={};
+ for(const p of on)(by[p.cat]||=[]).push(p);
+ const base=apiCols?apiCols.map(c=>({id:c.id,name:c.name,cover:c.image||null})):[...new Set(on.map(p=>p.cat))].map(n=>({id:slug(n),name:n,cover:null}));
+ for(const n of Object.keys(by))if(!base.some(c=>c.name===n))base.push({id:slug(n),name:n,cover:null});
+ return base.map(c=>({...c,items:by[c.name]||[],cover:c.cover||(by[c.name]?.[0]?imgOf(by[c.name][0]):null)})).filter(c=>c.items.length);
+}
+const colImg=c=>{const u=String(c.cover||"");return /^https:\/\//.test(u)||/^\/media\/[\w.-]+$/.test(u)||/^img\/(products\/)?[\w.-]+$/.test(u)?u:"img/logo.png"};
+const plural=n=>n+(n>1?" pièces":" pièce");
+function card(p){const out=p.stock<=0;return `<article class="card"><a class="ph" href="#p-${esc(p.id)}"><img src="${imgOf(p)}" alt="${esc(p.name)}" loading="lazy"><span class="chip">${esc(p.cat)}</span>${out?'<span class="chip out">Épuisé</span>':''}<span class="glare"></span></a><div class="cb"><h3><a href="#p-${esc(p.id)}">${esc(p.name)}</a></h3><p>${esc(p.desc).slice(0,70)}…</p><span class="price num">${priceTxt(p)}</span><div class="row">${onAsk(p)?`<a class="add" href="${askMsg(p)}">Demander le prix</a>`:`<button class="add" type="button" data-add="${esc(p.id)}" ${out?"disabled":""}>${out?"Épuisé":"Ajouter"}</button>`}<a class="ask" href="#p-${esc(p.id)}">Voir</a></div></div></article>`}
+function renderHome(){
+ const cs=collections(),total=products.filter(p=>p.on).length;
+ $("#cgrid").innerHTML=cs.length?cs.map(c=>`<a class="ctile" href="#c-${esc(c.id)}"><img src="${esc(colImg(c))}" alt="" loading="lazy"><div class="ct"><h3>${esc(c.name)}</h3><span>${plural(c.items.length)}</span></div></a>`).join("")+`<a class="ctile all" href="#c-tout"><div class="ct"><h3>Tout voir</h3><span>${plural(total)}</span></div></a>`
+  :`<p class="empty">${loading?"Chargement des collections…":"Aucune collection pour le moment."}</p>`;
+ renderDrawer();
+}
+function renderColl(id){
+ const cs=collections(),all=id==="tout",c=all?null:cs.find(x=>x.id===id);
+ const list=all?products.filter(p=>p.on):(c?c.items:[]);
+ const name=all?"Toute la collection":(c?c.name:"Collection introuvable");
+ $("#ccrumb").textContent=name;$("#ctitle").textContent=name;
+ $("#ccount").textContent=loading?"":plural(list.length);
+ $("#chips").innerHTML=`<a href="#c-tout" ${all?'aria-current="page"':""}>Tout</a>`+cs.map(x=>`<a href="#c-${esc(x.id)}" ${x.id===id?'aria-current="page"':""}>${esc(x.name)}</a>`).join("");
+ $("#grid").innerHTML=list.map(card).join("")||`<p class="empty">${loading?"Chargement…":"Aucune pièce dans cette collection pour le moment."} <a href="#collection">Voir les collections</a></p>`;
+ const cur=$("#chips [aria-current]");if(cur)cur.scrollIntoView({block:"nearest",inline:"center"});
+}
+/* menu latéral (mobile) */
+const dr=$("#drawer"),bg=$("#burger");
+function renderDrawer(){$("#dcols").innerHTML=collections().map(c=>`<a href="#c-${esc(c.id)}" data-close>${esc(c.name)} <small>${c.items.length}</small></a>`).join("")+`<a href="#c-tout" data-close>Tout voir</a>`;const n=cart.reduce((s,x)=>s+x.q,0);$("#dcc").textContent=n?`(${n})`:""}
+function openDrawer(o){dr.classList.toggle("open",o);dr.setAttribute("aria-hidden",o?"false":"true");bg.setAttribute("aria-expanded",o);document.body.style.overflow=o?"hidden":"";if(o){renderDrawer();setTimeout(()=>dr.querySelector(".dh button").focus(),50)}else bg.focus({preventScroll:true})}
+bg.addEventListener("click",()=>openDrawer(true));
+dr.addEventListener("click",e=>{if(e.target.closest("[data-close]"))openDrawer(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&dr.classList.contains("open"))openDrawer(false)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b)addCart(b.dataset.add)});
+function tilt(sel){document.addEventListener("pointermove",e=>{if(reduce||e.pointerType!=="mouse")return;const c=e.target.closest(sel);if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*12}deg)`;c.style.setProperty("--gx",x*100+"%");c.style.setProperty("--gy",y*100+"%")});
+ document.addEventListener("pointerout",e=>{const c=e.target.closest(sel);if(c&&!c.contains(e.relatedTarget))c.style.transform=""})}
+tilt(".card");tilt(".main");tilt(".ctile");
+const pn=$$(".pn");
+function par(){if($("#v-home").hidden)return;const r=$("#panels").getBoundingClientRect();const k=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight));pn[0].style.transform=`rotateY(${18+k*14}deg) rotateZ(-2deg) translateY(${k*30}px)`;pn[1].style.transform=`rotateY(${-18-k*14}deg) rotateZ(2deg) translateY(${-k*30}px)`}
+if(!reduce)addEventListener("scroll",par,{passive:true});
+
+/* ---------- product page ---------- */
+function renderProd(id){
+ const p=P(id),el=$("#prod");
+ if(!p||!p.on){el.innerHTML=`<div class="empty"><h2>Article introuvable</h2><p>Il a peut-être été retiré de la collection.</p><a class="btn navy" href="#collection">Retour à la collection</a></div>`;return}
+ const own=(p.imgs&&p.imgs.length?p.imgs:[p.img]).map(u=>imgOf({img:u}));const imgs=own.length>1?own:[...own,"img/s24.jpg","img/s23.jpg"];gi=Math.min(gi,imgs.length-1);
+ const st=p.stock<=0?["no","Épuisé"]:p.stock<=3?["low",`Plus que ${p.stock} en stock`]:["","En stock"];
+ const rel=products.filter(x=>x.on&&x.id!==p.id).sort((a,b)=>(b.cat===p.cat)-(a.cat===p.cat)).slice(0,4);
+ qty=Math.max(1,Math.min(qty,Math.max(1,p.stock)));
+ el.innerHTML=`<div class="crumbs"><a href="#accueil">Accueil</a><span>›</span><a href="#c-${esc((collections().find(c=>c.name===p.cat)||{id:"tout"}).id)}">${esc(p.cat)}</a><span>›</span><span>${esc(p.name)}</span></div>
+ <div class="pp"><div class="gal"><div class="thumbs">${imgs.map((s,i)=>`<button type="button" data-g="${i}" aria-pressed="${i===gi}" aria-label="Photo ${i+1}"><img src="${s}" alt=""></button>`).join("")}</div><div class="main"><img src="${imgs[gi]}" alt="${esc(p.name)}"><span class="glare"></span></div></div>
+ <div class="info"><span class="eb">${esc(p.cat)}</span><h1>${esc(p.name)}</h1><span class="price num">${priceTxt(p)}</span><div class="stock ${st[0]}"><i></i>${esc(st[1])}</div>
+ <p class="desc">${esc(p.desc)}</p>
+ ${onAsk(p)?`<div class="buy"><a class="btn wab" href="${askMsg(p)}">Demander le prix sur WhatsApp</a></div>`:`<div class="buy"><div class="qty"><button type="button" data-q="-1" aria-label="Moins">−</button><output id="qo">${qty}</output><button type="button" data-q="1" aria-label="Plus">+</button></div>
+ <button class="btn navy" type="button" id="pa" ${p.stock<=0?"disabled":""}>Ajouter au panier</button><button class="btn gold" type="button" id="pb" ${p.stock<=0?"disabled":""}>Commander maintenant</button></div>`}
+ <a href="${wa("Salam Rawan Luxury, une question sur : "+p.name)}" style="font-size:15px">Une question ? Écrivez-nous sur WhatsApp</a>
+ <ul class="perks"><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Livraison 35 DH partout au Maroc</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Paiement en espèces à la livraison</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/></svg>Retrait gratuit en boutique à Sala Al Jadida</li></ul></div></div>
+ <div class="rel"><div class="head"><h2 style="font-size:clamp(30px,3.6vw,42px)">Vous aimerez aussi</h2></div><div class="grid">${rel.map(card).join("")}</div></div>`;
+ el.querySelector(".thumbs").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;gi=+b.dataset.g;renderProd(id)};
+ if(!onAsk(p)){el.querySelector(".qty").onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;qty=Math.max(1,Math.min(p.stock||1,qty+ +b.dataset.q));$("#qo").textContent=qty};
+ $("#pa").onclick=()=>addCart(p.id,qty);
+ $("#pb").onclick=()=>{addCart(p.id,qty);location.hash="panier"};}
+}
+
+/* ---------- cart page ---------- */
+function totals(){const sub=cart.reduce((s,x)=>s+(P(x.id)?.price||0)*x.q,0);const del=$("#m").value==="ret"||!cart.length?0:DELIV;return{sub,del,tot:sub+del}}
+function renderCart(){
+ cart=cart.filter(x=>P(x.id));saveCart();
+ $("#lines").innerHTML=cart.length?cart.map(x=>{const p=P(x.id);return `<div class="ci"><img src="${imgOf(p)}" alt=""><div><h3><a href="#p-${esc(p.id)}" style="text-decoration:none">${esc(p.name)}</a></h3><div class="num" style="color:var(--soft);font-size:14px">${dh(p.price)}</div><button class="rm" type="button" data-rm="${esc(p.id)}">Retirer</button></div><div style="display:grid;gap:6px;justify-items:end"><div class="qty"><button type="button" data-cq="-1" data-id="${esc(p.id)}" aria-label="Moins">−</button><output>${x.q}</output><button type="button" data-cq="1" data-id="${esc(p.id)}" aria-label="Plus">+</button></div><b class="num">${dh(p.price*x.q)}</b></div></div>`}).join(""):`<div class="empty"><p>Votre panier est vide.</p><a class="btn navy" href="#collection">Voir la collection</a></div>`;
+ const t=totals();
+ $("#sum").innerHTML=cart.length?`<div><span>Sous-total</span><span class="num">${dh(t.sub)}</span></div><div><span>Livraison</span><span class="num">${t.del?dh(t.del):"Gratuit"}</span></div><div class="t"><span>Total</span><span class="num">${dh(t.tot)}</span></div>`:"";
+ syncLink();
+}
+$("#lines").addEventListener("click",e=>{const r=e.target.closest("[data-rm]");if(r){cart=cart.filter(x=>x.id!==r.dataset.rm);renderCart();return}
+ const b=e.target.closest("[data-cq]");if(!b)return;const x=cart.find(c=>c.id===b.dataset.id),p=P(b.dataset.id);x.q=Math.max(1,Math.min(p.stock,x.q+ +b.dataset.cq));renderCart()});
+$("#m").addEventListener("change",renderCart);
+const draft=ls.get("rl_client",{});["n","t","v","a"].forEach(k=>{if(draft[k])$("#"+k).value=draft[k]});
+let pid="RL-"+Date.now().toString(36).toUpperCase().slice(-6);
+function buildOrder(){const g=k=>$("#"+k).value.trim(),t=totals(),m=$("#m").value;
+ return{id:pid,at:Date.now(),name:g("n"),phone:g("t"),city:g("v"),addr:g("a"),note:g("no"),mode:m,items:cart.map(x=>({id:x.id,name:P(x.id).name,price:P(x.id).price,q:x.q})),sub:t.sub,del:t.del,total:t.tot}}
+function orderMsg(o){return `🛍️ Nouvelle commande ${o.id}\n\n${o.items.map(i=>`• ${i.name} × ${i.q} — ${dh(i.price*i.q)}`).join("\n")}\n\nSous-total : ${dh(o.sub)}\nLivraison : ${o.del?dh(o.del):"Retrait en boutique"}\nTotal à payer : ${dh(o.total)}\n\n👤 ${o.name}\n📞 ${o.phone}\n📍 ${o.city}${o.addr?"\n🏠 "+o.addr:""}${o.note?"\n📝 "+o.note:""}\n\nPaiement à la livraison.`}
+function check(){const g=k=>$("#"+k).value.trim();
+ if(!cart.length)return"Votre panier est vide.";
+ if(!g("n")||!g("t")||!g("v"))return"Merci de remplir nom, téléphone et ville.";
+ if(!/^[+\d][\d\s.-]{8,}$/.test(g("t")))return"Numéro de téléphone invalide.";
+ if($("#m").value==="liv"&&!g("a"))return"Merci d'indiquer l'adresse de livraison.";return""}
+function syncLink(){const b=$("#sb"),bad=check();b.setAttribute("aria-disabled",bad?"true":"false");b.href=bad?"https://wa.me/"+PHONE:wa(orderMsg(buildOrder()))}
+$("#f").addEventListener("input",()=>{$("#err").textContent="";syncLink()});
+$("#f").addEventListener("submit",e=>e.preventDefault());
+$("#sb").addEventListener("click",e=>{
+ const bad=check();if(bad){e.preventDefault();$("#err").textContent=bad;return}
+ const o=buildOrder();o.status="sent";ls.set("rl_client",{n:o.name,t:o.phone,v:o.city,a:o.addr});ls.set("rl_last",o);const hist=ls.get("rl_orders",[]).filter(x=>x.id!==o.id);hist.unshift(o);ls.set("rl_orders",hist.slice(0,30));
+ setTimeout(()=>{cart=[];saveCart();pid="RL-"+Date.now().toString(36).toUpperCase().slice(-6);$("#no").value="";location.hash="merci"},400);
+});
+function renderOk(){
+ const o=ls.get("rl_last",null),el=$("#okc");
+ if(!o){el.innerHTML=`<p class="empty">Aucune commande récente.</p><a class="btn navy" href="#collection">Voir la collection</a>`;return}
+ const msg=orderMsg(o);
+ el.innerHTML=`<div class="seal"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5 9-10"/></svg></div><span class="eb">Merci ${esc(o.name)}</span><h2>Votre commande est prête</h2><p style="color:var(--soft)">Envoyez le message dans WhatsApp pour la valider. Nous vous rappelons au ${esc(o.phone)} pour confirmer la livraison.</p>
+ <div class="box"><div class="sum" style="margin:0"><div><span>N° de commande</span><b>${esc(o.id)}</b></div>${o.items.map(i=>`<div><span>${esc(i.name)} × ${i.q}</span><span class="num">${dh(i.price*i.q)}</span></div>`).join("")}<div><span>Livraison</span><span class="num">${o.del?dh(o.del):"Retrait en boutique"}</span></div><div class="t"><span>Total à payer</span><span class="num">${dh(o.total)}</span></div></div></div>
+ <div class="cta" style="justify-content:center"><a class="btn wab" href="${wa(msg)}">WhatsApp ne s'est pas ouvert ? Renvoyer</a><button class="btn ghost cxl" type="button" data-cancel="${esc(o.id)}">Annuler cette commande</button><a class="btn ghost" href="#commandes">Mes commandes</a></div>`;
+}
+
+
+/* ---------- mes commandes + annulation ---------- */
+const SL={sent:["Envoyée","st-ok"],cancel:["Annulation demandée","st-ko"]};
+function cancelMsg(o){return `❌ Annulation de commande ${o.id}\n\nBonjour Rawan Luxury, je souhaite annuler ma commande ${o.id} du ${new Date(o.at).toLocaleDateString("fr-MA")} (${dh(o.total)}).\n\n${o.items.map(i=>`• ${i.name} × ${i.q}`).join("\n")}\n\n👤 ${o.name}\n📞 ${o.phone}\n\nMerci.`}
+function renderOrders(){
+ const list=ls.get("rl_orders",[]),el=$("#olist");
+ el.innerHTML=list.length?list.map(o=>{const s=SL[o.status]||SL.sent;return `<article class="box ord"><div class="oh"><div><b>${esc(o.id)}</b><div class="meta">${new Date(o.at).toLocaleString("fr-MA",{day:"2-digit",month:"long",hour:"2-digit",minute:"2-digit"})}</div></div><span class="st ${s[1]}">${s[0]}</span></div>
+ <ul class="oi">${o.items.map(i=>`<li><img src="${imgOf(P(i.id)||{})}" alt=""><span>${esc(i.name)} × ${i.q}</span><b class="num">${dh(i.price*i.q)}</b></li>`).join("")}</ul>
+ <div class="of"><span>Total <b class="num">${dh(o.total)}</b> · ${o.mode==="ret"?"Retrait en boutique":"Livraison"}</span>${o.status==="cancel"?`<a class="btn ghost" href="${wa(cancelMsg(o))}">Renvoyer l'annulation</a>`:`<button class="btn ghost cxl" type="button" data-cancel="${esc(o.id)}">Annuler la commande</button>`}</div></article>`}).join(""):`<div class="empty box"><p>Aucune commande sur cet appareil pour le moment.</p><a class="btn navy" href="#collection">Voir la collection</a></div>`;
+}
+let cxId=null;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cancel]");if(!b)return;const o=ls.get("rl_orders",[]).find(x=>x.id===b.dataset.cancel);if(!o)return;cxId=o.id;
+ $("#cxt").textContent=`Commande ${o.id} · ${dh(o.total)}`;$("#cxgo").href=wa(cancelMsg(o));$("#cxd").showModal()});
+$("#cxno").onclick=()=>$("#cxd").close();
+$("#cxgo").addEventListener("click",()=>{const l=ls.get("rl_orders",[]).map(x=>x.id===cxId?{...x,status:"cancel"}:x);ls.set("rl_orders",l);setTimeout(()=>{$("#cxd").close();if(location.hash!=="#commandes")location.hash="commandes";else renderOrders();toast("WhatsApp ouvert : envoyez le message pour confirmer l'annulation")},300)});
+/* ---------- router ---------- */
+const VIEWS=["v-home","v-coll","v-prod","v-cart","v-ok","v-orders"];
+function show(v){VIEWS.forEach(x=>$("#"+x).hidden=x!==v)}
+let lastView="";
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1));
+ let v="v-home";
+ if(h.startsWith("c-")){v="v-coll";renderColl(h.slice(2))}
+ else if(h.startsWith("p-")){v="v-prod";if(lastView!==h){gi=0;qty=1}renderProd(h.slice(2))}
+ else if(h==="panier"){v="v-cart";renderCart()}
+ else if(h==="merci"){v="v-ok";renderOk()}
+ else if(h==="commandes"){v="v-orders";renderOrders()}
+ else renderHome();
+ const changed=v!==show.cur;show(v);show.cur=v;lastView=h;
+ if(v==="v-home"){const t=h&&document.getElementById(h);if(t&&h!=="accueil")t.scrollIntoView();else if(changed)scrollTo(0,0);par()}
+ else scrollTo(0,0);
+}
+function renderAll(){const h=location.hash.slice(1);if(h.startsWith("c-"))renderColl(h.slice(2));else if(h.startsWith("p-"))renderProd(h.slice(2));else if(h==="panier")renderCart();renderHome()}
+addEventListener("hashchange",route);
+
+/* ---------- boot ---------- */
+$("#y").textContent=new Date().getFullYear();
+saveCart();route();
+if(LIVE){(async()=>{
+ const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),10000);
+ try{const r=await fetch("/api/products",{signal:ctl.signal});if(!r.ok)throw new Error(r.status);
+  const data=await r.json();products=data.map(fromRow);
+  try{const rc=await fetch("/api/collections",{signal:ctl.signal});if(rc.ok)apiCols=await rc.json()}catch{}
+ }catch(e){console.warn("API indisponible, catalogue de secours",e);products=SEED.slice()}
+ clearTimeout(t);loading=false;buildRing();route();
+})()}
+}
+</script>
+</body>
+</html>

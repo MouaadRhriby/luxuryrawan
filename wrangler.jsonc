@@ -1,0 +1,32 @@
+{
+  // Rawan Luxury — site + API sur Cloudflare Workers
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rawan-luxury",
+  "main": "src/worker.js",
+  "routes": [
+    { "pattern": "rawanluxury.com", "custom_domain": true },
+    { "pattern": "www.rawanluxury.com", "custom_domain": true }
+  ],
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "rawan-luxury-db",
+      "database_id": "f3dd201d-f8fb-4988-8f4f-18fc3d04823f"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "rawan-luxury-media" }
+  ],
+  "vars": {
+    // Optionnel : domaine public du bucket R2 (ex: "https://img.rawanluxury.com/").
+    // Vide = les photos sont servies par le Worker sur /media/...
+    "MEDIA_BASE": ""
+  }
+  // Secret obligatoire (jamais dans ce fichier) :
+  //   npx wrangler secret put SETUP_CODE
+}

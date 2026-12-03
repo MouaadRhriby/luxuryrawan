@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gestion · Rawan Luxury</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{color-scheme:light;--bg:#f6f0e8;--ink:#2e2620;--soft:#7a6c5f;--card:#fffaf3;--line:#e6dccd;--navy:#2e2620;--bz:#b0805a;--bz2:#d9b58c;--red:#b4373f;--green:#2f9e6a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif}
+h1,h2,h3{margin:0;font:600 30px/1.1 "Cormorant Garamond",serif}
+button,input,select,textarea{font:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--bz);outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:var(--navy);color:#f6f0e8}
+header .w{display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:1100px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand img{width:40px;height:40px;border-radius:50%;background:#f6f0e8;padding:2px}
+.brand b{font:600 16px Cinzel,serif}.brand small{display:block;font-size:11px;color:#c9b79f}
+header .sp{flex:1}
+.lnk{white-space:nowrap;color:#f6f0e8;background:none;border:1px solid #f6f0e855;border-radius:99px;padding:8px 14px;cursor:pointer;text-decoration:none;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 120px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;border:0;background:var(--navy);color:#f6f0e8;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.gold{background:linear-gradient(135deg,var(--bz2),var(--bz));color:var(--navy)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.red{background:var(--red)}
+.btn:disabled{opacity:.5;cursor:wait}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%;font-size:16px}
+textarea{min-height:96px;resize:vertical}
+.err{color:var(--red);font-size:14px;margin:0;min-height:1em}
+.login{max-width:420px;margin:8vh auto 0;display:grid;gap:16px}
+.login img{width:110px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi small{color:var(--soft);font-size:13px}.kpi b{display:block;font-size:26px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar input{flex:1 1 220px;min-height:46px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.it .ph{position:relative;aspect-ratio:4/5;background:#efe6d9}
+.it .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.it.off .ph img{filter:grayscale(.8);opacity:.6}
+.tag{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#fff;color:var(--ink)}
+.tag.on{background:var(--green);color:#fff}.tag.out{left:auto;right:10px;background:var(--red);color:#fff}
+.it .bd{padding:14px;display:grid;gap:8px;flex:1}
+.it h3{font-size:22px}
+.it .pr{font-weight:700;color:var(--bz)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;background:#fff}
+.qty button{width:42px;height:42px;border:0;background:none;font-size:19px;cursor:pointer}
+.qty output{min-width:30px;text-align:center;font-weight:700}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer}
+.sw input{appearance:none;width:44px;height:26px;min-height:0;padding:0;border-radius:99px;background:#cfc6b8;position:relative;cursor:pointer;border:0;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
+.sw input:checked{background:var(--green)}.sw input:checked::after{left:21px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.acts button{min-height:44px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600}
+.acts .del{color:var(--red)}
+.empty{text-align:center;color:var(--soft);padding:40px 10px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:20;box-shadow:0 12px 30px -10px #0007}
+dialog{border:0;border-radius:22px;padding:0;width:min(640px,94vw);max-height:92vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#2e262099}
+dialog form{padding:22px;display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.photos{display:grid;gap:10px}.ph-head{display:flex;justify-content:space-between;font-size:14px}.ph-head span{color:var(--soft)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.gal figure{position:relative;margin:0;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#efe6d9;border:2px solid transparent}
+.gal figure:first-child{border-color:var(--bz)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .main{position:absolute;left:6px;top:6px;background:var(--bz);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+.gal .tools{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:4px;background:linear-gradient(transparent,#2e2620cc)}
+.gal .tools button{width:32px;height:32px;border-radius:50%;border:0;background:#fffaf3;color:var(--ink);cursor:pointer;font-size:15px;display:grid;place-items:center}
+.gal .tools button:disabled{opacity:.35;cursor:default}
+.addph{position:relative;display:grid;gap:2px;justify-items:center;text-align:center;border:1.5px dashed var(--bz);border-radius:14px;padding:16px;cursor:pointer;background:#fff}
+.addph input{position:absolute;width:1px;height:1px;opacity:0;min-height:0;padding:0}
+.addph span{font-weight:700;color:var(--bz)}.addph small{font-weight:400;color:var(--soft);font-size:13px}
+.addph:focus-within{outline:2px solid var(--bz);outline-offset:2px}
+.tag.n{left:auto;right:10px;top:auto;bottom:10px;background:#2e2620cc;color:#fff}
+.drop input{padding:10px}
+.foot{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#f6f0e8}
+.clist{display:grid;gap:12px}
+.crow{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.crow img{width:72px;height:88px;object-fit:cover;border-radius:12px;background:#efe6d9}
+.crow h3{font-size:22px}
+.crow small{color:var(--soft)}
+.crow .cact{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.crow .cact button{min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink)}
+.crow .cact .del{color:var(--red)}
+.chead2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.cv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center}
+.cv .pv{width:110px;aspect-ratio:4/5;border-radius:14px;background:#efe6d9 center/cover no-repeat;border:1px dashed var(--bz)}
+@media(max-width:600px){.crow{grid-template-columns:56px minmax(0,1fr)}.crow img{width:56px;height:70px}.crow .cact{grid-column:1/-1;justify-content:flex-start}}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--navy);color:#f6f0e8;padding:12px 20px;border-radius:99px;z-index:50;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.note{background:#d9b58c26;border:1px solid #d9b58c66;border-radius:14px;padding:14px 16px;font-size:14px}
+@media(max-width:600px){.brand small{display:none}.kpis{gap:8px}.kpi b{font-size:21px}.two{grid-template-columns:1fr}.list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.it h3{font-size:18px}.it .bd{padding:10px}.qty button{width:36px}.acts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <a class="brand" href="index.html"><img src="img/logo.png" alt=""><span><b>Rawan</b><small>Gestion des produits</small></span></a>
+ <span class="sp"></span>
+ <a class="lnk" href="index.html">Voir le site</a>
+ <button class="lnk" id="out" type="button" hidden>Déconnexion</button>
+</div></header>
+
+<main>
+ <div class="note" id="nocfg" hidden>Le serveur ne répond pas. Vérifiez votre connexion, puis rechargez la page.</div>
+
+ <form class="box login" id="setup" hidden>
+  <img src="img/logo.png" alt="Rawan Luxury">
+  <h1 style="text-align:center">Première connexion</h1>
+  <p style="margin:0;color:var(--soft);font-size:14px;text-align:center">Créez le compte du propriétaire. Le code d'installation vous a été remis par votre développeur.</p>
+  <label for="sc">Code d'installation<input id="sc" autocomplete="off" required></label>
+  <label for="se">Email<input id="se" type="email" autocomplete="username" required></label>
+  <label for="sp">Mot de passe<input id="sp" type="password" autocomplete="new-password" minlength="10" required><span style="font-weight:400;font-size:13px;color:var(--soft)">10 caractères minimum, avec des lettres et des chiffres.</span></label>
+  <label for="sp2">Confirmer le mot de passe<input id="sp2" type="password" autocomplete="new-password" required></label>
+  <p class="err" id="serr" role="alert"></p>
+  <button class="btn" type="submit" id="sb2">Créer mon compte</button>
+ </form>
+ <form class="box login" id="login" hidden>
+  <img src="img/logo.png" alt="Rawan Luxury">
+  <h1 style="text-align:center">Espace gestion</h1>
+  <label for="em">Email<input id="em" type="email" autocomplete="username" required></label>
+  <label for="pw">Mot de passe<input id="pw" type="password" autocomplete="current-password" required></label>
+  <p class="err" id="lerr" role="alert"></p>
+  <button class="btn" type="submit" id="lb">Se connecter</button>
+ </form>
+
+ <section id="app" hidden>
+  <div class="tabs" role="tablist"><button type="button" role="tab" id="tabp" aria-selected="true">Produits</button><button type="button" role="tab" id="tabc" aria-selected="false">Collections</button></div>
+  <div id="pcols" hidden>
+   <div class="chead2"><h1>Mes collections</h1><button class="btn gold" type="button" id="addc">+ Nouvelle collection</button></div>
+   <p style="margin:0 0 14px;color:var(--soft);font-size:14px">Chaque collection regroupe un type de produits (sacs, chaussures…). Elle apparaît sur le site dès qu'elle contient au moins un produit en ligne.</p>
+   <div class="clist" id="clist"></div>
+  </div>
+  <div id="pprods">
+  <h1>Mes produits</h1>
+  <div class="kpis" id="kpis"></div>
+  <div class="bar">
+   <input id="q" type="search" placeholder="Rechercher un produit" aria-label="Rechercher un produit">
+   <select id="fcol" aria-label="Collection"><option value="">Toutes les collections</option></select>
+   <select id="fc" aria-label="Filtrer"><option value="">Tous</option><option value="on">En ligne</option><option value="off">Masqués</option><option value="out">Épuisés</option></select>
+  </div>
+  <div class="list" id="list"></div>
+  </div>
+ </section>
+</main>
+
+<button class="btn gold fab" id="addb" type="button" hidden>+ Ajouter un produit</button>
+
+<dialog id="dlg" aria-labelledby="dt">
+ <form id="pf" novalidate>
+  <h2 id="dt">Nouveau produit</h2>
+  <div class="photos"><div class="ph-head"><b>Photos</b><span id="pc">0 / 8</span></div>
+   <div class="gal" id="gal"></div>
+   <label class="addph" for="ph"><input id="ph" type="file" accept="image/jpeg,image/png,image/webp" multiple><span>+ Ajouter des photos</span><small>Vous pouvez en choisir plusieurs. La première est la photo principale.</small></label></div>
+  <label for="nm">Nom<input id="nm" maxlength="120" required></label>
+  <div class="two">
+   <label for="ct">Collection<select id="ct"></select></label>
+   <label for="so">Ordre d'affichage<input id="so" type="number" inputmode="numeric" value="0"></label>
+  </div>
+  <div class="two">
+   <label for="pr">Prix (DH) <span style="font-weight:400;color:var(--soft)">· 0 = sur demande</span><input id="pr" type="number" min="0" step="1" inputmode="numeric" required></label>
+   <label for="st">Stock<input id="st" type="number" min="0" step="1" inputmode="numeric" value="1"></label>
+  </div>
+  <label for="ds">Description<textarea id="ds" maxlength="1000"></textarea></label>
+  <label class="sw"><input id="on" type="checkbox" checked>Afficher sur le site</label>
+  <p class="err" id="ferr" role="alert"></p>
+  <div class="foot"><button class="btn ghost" type="button" id="cancel">Annuler</button><button class="btn" type="submit" id="save">Enregistrer</button></div>
+ </form>
+</dialog>
+<dialog id="cdlg2" aria-labelledby="cdt">
+ <form id="cf" novalidate style="padding:22px;display:grid;gap:14px">
+  <h2 id="cdt">Nouvelle collection</h2>
+  <label for="cn">Nom de la collection<input id="cn" maxlength="60" placeholder="Ex : Chaussures"></label>
+  <div class="cv"><div class="pv" id="cpv"></div><label for="cph">Photo de couverture (facultatif)<input id="cph" type="file" accept="image/jpeg,image/png,image/webp"><span style="font-weight:400;font-size:13px;color:var(--soft)">Sans photo, la 1re photo d'un produit est utilisée.</span></label></div>
+  <p class="err" id="cerr" role="alert"></p>
+  <div class="foot"><button class="btn ghost" type="button" id="ccancel">Annuler</button><button class="btn" type="submit" id="csave">Enregistrer</button></div>
+ </form>
+</dialog>
+
+<dialog id="cdlg" aria-labelledby="ct2">
+ <form method="dialog" style="padding:22px;display:grid;gap:14px">
+  <h2 id="ct2">Supprimer ce produit ?</h2>
+  <p id="ctx" style="margin:0;color:var(--soft)"></p>
+  <div class="foot"><button class="btn ghost" value="no">Annuler</button><button class="btn red" value="yes">Supprimer</button></div>
+ </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dh=n=>Number(n||0).toLocaleString("fr-MA")+" DH";
+const safeImg=u=>{u=String(u||"");return /^https:\/\//.test(u)||/^\/media\/[\w.-]+$/.test(u)||/^img\/(products\/)?[\w.-]+$/.test(u)?u:"img/logo.png"};
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2400)}
+const CFG=window.RL_CONFIG||{};
+/* Client de l'API Cloudflare (même forme que l'ancien client) */
+async function api(path,opt={}){
+ const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),20000);
+ try{const r=await fetch(path,{credentials:"same-origin",...opt,signal:ctl.signal});let d=null;try{d=await r.json()}catch{}
+  if(!r.ok)return{error:{message:d?.error||"Erreur "+r.status,status:r.status}};return{data:d}}
+ catch(e){return{error:{message:"Connexion impossible. Vérifiez internet.",status:0}}}
+ finally{clearTimeout(t)}
+}
+const J=b=>({method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});
+function cfClient(){
+ const files={};
+ return{auth:{
+   getSession:async()=>{const r=await api("/api/me");return{data:{session:r.data?{user:{id:r.data.email,email:r.data.email}}:null},error:r.error&&r.error.status!==401?r.error:null}},
+   signInWithPassword:async({email,password})=>api("/api/login",J({email,password})),
+   signOut:async()=>api("/api/logout",{method:"POST"})},
+  from(table){let op="list",val=null,id=null;const o={select(){return o},order(){return o},eq(k,v){if(k==="id")id=v;return o},
+   maybeSingle:async()=>({data:{user_id:"ok"}}),
+   update(c){op="u";val=c;return o},insert(r){op="i";val=r;return o},delete(){op="d";return o},
+   single(){if(op==="i")return api("/api/admin/products",J(val));if(op==="u")return api("/api/admin/products/"+encodeURIComponent(id),{...J(val),method:"PATCH"});return api("/api/admin/products")},
+   then(res,rej){const p=op==="d"?api("/api/admin/products/"+encodeURIComponent(id),{method:"DELETE"}):api("/api/admin/products");return p.then(res,rej)}};return o},
+  storage:{from(){return{
+   upload:async(path,blob)=>{const r=await api("/api/admin/upload",{method:"POST",headers:{"content-type":blob.type||"image/jpeg"},body:blob});if(r.data)files[path]=r.data.url;return{error:r.error||null}},
+   getPublicUrl:p=>({data:{publicUrl:files[p]}}),
+   remove:async()=>({error:null})}}}};
+}
+const DEMO=false;
+const sb=cfClient();
+let items=[],editId=null,gal=[];const MAXPH=8;
+const imgsOf=p=>(Array.isArray(p?.images)&&p.images.length?p.images:[p?.image_url]).filter(Boolean);
+
+/* auth */
+async function start(){
+ const {data:{session},error}=await sb.auth.getSession();
+ if(error){$("#nocfg").hidden=false;return}
+ if(!session){const st=await api("/api/setup");if(st.data?.needed){$("#setup").hidden=false;$("#login").hidden=true;$("#app").hidden=true;$("#addb").hidden=true;$("#out").hidden=true;return}
+  $("#setup").hidden=true;$("#login").hidden=false;$("#app").hidden=true;$("#addb").hidden=true;$("#out").hidden=true;return}
+ const {data:adm}=await sb.from("admins").select("user_id").eq("user_id",session.user.id).maybeSingle();
+ if(!adm){$("#login").hidden=false;$("#lerr").textContent="Ce compte n'a pas l'accès gestion.";await sb.auth.signOut();return}
+ $("#login").hidden=true;$("#app").hidden=false;$("#addb").hidden=false;$("#out").hidden=false;
+ load();
+}
+$("#login").addEventListener("submit",async e=>{
+ e.preventDefault();const b=$("#lb");b.disabled=true;$("#lerr").textContent="";
+ const {error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});
+ b.disabled=false;
+ if(error){$("#lerr").textContent=error.message||"Email ou mot de passe incorrect.";return}
+ $("#pw").value="";start();
+});
+$("#setup").addEventListener("submit",async e=>{
+ e.preventDefault();const b=$("#sb2"),er=$("#serr");er.textContent="";
+ const pw=$("#sp").value;
+ if(pw.length<10||!/[a-zA-Z]/.test(pw)||!/\d/.test(pw)){er.textContent="10 caractères minimum, avec des lettres et des chiffres.";return}
+ if(pw!==$("#sp2").value){er.textContent="Les deux mots de passe ne correspondent pas.";return}
+ b.disabled=true;
+ const r=await api("/api/setup",J({code:$("#sc").value.trim(),email:$("#se").value.trim(),password:pw}));
+ b.disabled=false;
+ if(r.error){er.textContent=r.error.message;return}
+ $("#sp").value=$("#sp2").value=$("#sc").value="";$("#setup").hidden=true;toast("Compte créé ✓");start();
+});
+$("#out").onclick=async()=>{await sb.auth.signOut();items=[];start()};
+
+/* data */
+/* ---------- collections ---------- */
+let cols=[],tab="p",cEdit=null,cBlob=null,cAfter=null;
+async function loadCols(){const r=await api("/api/admin/collections");if(r.data){cols=r.data;fillColSelects();renderCols()}}
+function fillColSelects(keep){
+ const ct=$("#ct"),cur=keep??ct.value;
+ ct.innerHTML=cols.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("")+'<option value="__new">+ Nouvelle collection…</option>';
+ if(cur&&cols.some(c=>c.name===cur))ct.value=cur;
+ const f=$("#fcol"),fv=f.value;f.innerHTML='<option value="">Toutes les collections</option>'+cols.map(c=>`<option value="${esc(c.name)}">${esc(c.name)} (${c.count})</option>`).join("");f.value=fv;
+}
+function renderCols(){
+ $("#clist").innerHTML=cols.length?cols.map((c,i)=>`<div class="crow" data-cid="${esc(c.id)}"><img src="${esc(safeImg(c.cover))}" alt=""><div><h3>${esc(c.name)}</h3><small>${c.count} produit${c.count>1?"s":""}${c.image?" · photo personnalisée":""}</small></div>
+ <div class="cact"><button type="button" data-cmv="-1" ${i===0?"disabled":""} aria-label="Monter">↑</button><button type="button" data-cmv="1" ${i===cols.length-1?"disabled":""} aria-label="Descendre">↓</button><button type="button" data-cedit>Modifier</button><button type="button" class="del" data-cdel>Supprimer</button></div></div>`).join(""):'<p class="empty">Aucune collection. Appuyez sur « + Nouvelle collection ».</p>';
+}
+function showTab(t){tab=t;$("#tabp").setAttribute("aria-selected",t==="p");$("#tabc").setAttribute("aria-selected",t==="c");$("#pprods").hidden=t!=="p";$("#pcols").hidden=t!=="c";$("#addb").hidden=t!=="p";if(t==="c")loadCols()}
+$("#tabp").onclick=()=>showTab("p");$("#tabc").onclick=()=>showTab("c");
+function openCol(c,after){
+ cEdit=c||null;cBlob=null;cAfter=after||null;$("#cph").value="";$("#cerr").textContent="";
+ $("#cdt").textContent=c?"Modifier la collection":"Nouvelle collection";$("#cn").value=c?.name||"";
+ $("#cpv").style.backgroundImage=c?.cover?`url("${safeImg(c.cover).replace(/"/g,"")}")`:"none";
+ $("#cdlg2").showModal();setTimeout(()=>$("#cn").focus(),50);
+}
+$("#addc").onclick=()=>openCol(null);
+$("#ccancel").onclick=()=>{$("#cdlg2").close();if(cAfter)cAfter(null)};
+$("#cph").addEventListener("change",async()=>{const f=$("#cph").files[0];if(!f)return;if(!/^image\/(jpeg|png|webp)$/.test(f.type)){$("#cerr").textContent="Format accepté : JPG, PNG ou WEBP.";return}
+ try{cBlob=await shrink(f);$("#cpv").style.backgroundImage=`url("${URL.createObjectURL(cBlob)}")`}catch{$("#cerr").textContent="Impossible de lire cette photo."}});
+$("#cf").addEventListener("submit",async e=>{
+ e.preventDefault();const b=$("#csave"),er=$("#cerr"),name=$("#cn").value.trim();
+ if(!name){er.textContent="Le nom est obligatoire.";return}
+ b.disabled=true;er.textContent="";
+ try{
+  const body={name};
+  if(cBlob){const up=await api("/api/admin/upload",{method:"POST",headers:{"content-type":"image/jpeg"},body:cBlob});if(up.error)throw up.error;body.image=up.data.url}
+  const r=cEdit?await api("/api/admin/collections/"+encodeURIComponent(cEdit.id),{...J(body),method:"PATCH"}):await api("/api/admin/collections",J(body));
+  if(r.error)throw r.error;
+  $("#cdlg2").close();toast(cEdit?"Collection modifiée":"Collection créée ✓");
+  await loadCols();if(cEdit)load();if(cAfter){cAfter(name);cAfter=null}
+ }catch(x){er.textContent=x?.message||"Échec de l'enregistrement."}
+ b.disabled=false;
+});
+$("#clist").addEventListener("click",async e=>{
+ const row=e.target.closest("[data-cid]");if(!row)return;const i=cols.findIndex(c=>c.id===row.dataset.cid),c=cols[i];
+ if(e.target.closest("[data-cedit]"))return openCol(c);
+ const mv=e.target.closest("[data-cmv]");
+ if(mv){const j=i+ +mv.dataset.cmv;if(j<0||j>=cols.length)return;const a=cols[i],o=cols[j];
+  const r1=await api("/api/admin/collections/"+encodeURIComponent(a.id),{...J({sort:j+1}),method:"PATCH"});
+  const r2=await api("/api/admin/collections/"+encodeURIComponent(o.id),{...J({sort:i+1}),method:"PATCH"});
+  if(r1.error||r2.error)toast("Échec du déplacement");
+  for(const[k,x]of cols.entries())if(x!==a&&x!==o&&x.sort!==k+1)await api("/api/admin/collections/"+encodeURIComponent(x.id),{...J({sort:k+1}),method:"PATCH"});
+  return loadCols()}
+ if(e.target.closest("[data-cdel]")){
+  if(c.count>0){toast(`Cette collection contient ${c.count} produit(s). Déplacez-les d'abord.`);return}
+  $("#ctx").textContent=`La collection « ${c.name} » sera supprimée.`;$("#ct2").textContent="Supprimer cette collection ?";$("#cdlg").returnValue="";$("#cdlg").showModal();
+  $("#cdlg").addEventListener("close",async()=>{$("#ct2").textContent="Supprimer ce produit ?";if($("#cdlg").returnValue!=="yes")return;
+   const r=await api("/api/admin/collections/"+encodeURIComponent(c.id),{method:"DELETE"});if(r.error){toast(r.error.message);return}toast("Collection supprimée");loadCols()},{once:true});
+ }
+});
+$("#ct").addEventListener("change",()=>{if($("#ct").value!=="__new")return;const prev=cols[0]?.name||"";
+ openCol(null,name=>{fillColSelects(name||prev)})});
+$("#fcol").addEventListener("change",()=>render());
+
+async function load(){
+ $("#list").innerHTML='<p class="empty">Chargement…</p>';
+ const {data,error}=await sb.from("products").select("*").order("sort",{ascending:true}).order("created_at",{ascending:false});
+ if(error){$("#list").innerHTML='<p class="empty">Impossible de charger les produits. Vérifiez la connexion.</p>';return}
+ items=data;render();loadCols();
+}
+function render(){
+ const on=items.filter(p=>p.online).length,out=items.filter(p=>p.stock<=0).length;
+ $("#kpis").innerHTML=[["En ligne",on],["Masqués",items.length-on],["Épuisés",out]].map(([l,v])=>`<div class="kpi"><small>${l}</small><b>${v}</b></div>`).join("");
+ const q=$("#q").value.trim().toLowerCase(),f=$("#fc").value;
+ const fc2=$("#fcol").value;const list=items.filter(p=>(!fc2||p.category===fc2)&&(!q||(p.name+" "+p.category).toLowerCase().includes(q))&&(!f||(f==="on"&&p.online)||(f==="off"&&!p.online)||(f==="out"&&p.stock<=0)));
+ $("#list").innerHTML=list.length?list.map(p=>`<article class="it ${p.online?"":"off"}" data-id="${esc(p.id)}"><div class="ph"><img src="${esc(safeImg(p.image_url))}" alt="" loading="lazy"><span class="tag ${p.online?"on":""}">${p.online?"En ligne":"Masqué"}</span>${p.stock<=0?'<span class="tag out">Épuisé</span>':""}${imgsOf(p).length>1?`<span class="tag n">${imgsOf(p).length} photos</span>`:""}</div>
+ <div class="bd"><h3>${esc(p.name)}</h3><div class="row" style="justify-content:space-between"><span class="pr">${p.price>0?dh(p.price):"Prix sur demande"}</span><span style="font-size:13px;color:var(--soft)">${esc(p.category)}</span></div>
+ <div class="row" style="justify-content:space-between"><div class="qty" aria-label="Stock"><button type="button" data-s="-1" aria-label="Retirer 1 du stock">−</button><output>${p.stock}</output><button type="button" data-s="1" aria-label="Ajouter 1 au stock">+</button></div><label class="sw"><input type="checkbox" data-on ${p.online?"checked":""} aria-label="En ligne"></label></div>
+ <div class="acts"><button type="button" data-edit>Modifier</button><button type="button" class="del" data-del>Supprimer</button></div></div></article>`).join(""):`<p class="empty">${items.length?"Aucun produit pour ce filtre.":"Aucun produit. Appuyez sur « Ajouter un produit »."}</p>`;
+}
+$("#q").addEventListener("input",render);$("#fc").addEventListener("change",render);
+
+async function patch(id,changes,msg){
+ const {data,error}=await sb.from("products").update(changes).eq("id",id).select().single();
+ if(error){toast(error.message||"Échec : modification non enregistrée");return false}
+ items=items.map(p=>p.id===id?data:p);render();if(msg)toast(msg);return true;
+}
+$("#list").addEventListener("click",async e=>{
+ const card=e.target.closest("[data-id]");if(!card)return;const id=card.dataset.id,p=items.find(x=>x.id===id);
+ const s=e.target.closest("[data-s]");
+ if(s){const v=Math.max(0,p.stock+ +s.dataset.s);if(v!==p.stock)patch(id,{stock:v});return}
+ if(e.target.closest("[data-edit]"))return openForm(p);
+ if(e.target.closest("[data-del]")){
+  $("#ctx").textContent=`« ${p.name} » sera retiré du site définitivement.`;
+  $("#cdlg").returnValue="";$("#cdlg").showModal();
+  $("#cdlg").addEventListener("close",async()=>{
+   if($("#cdlg").returnValue!=="yes")return;
+   const {error}=await sb.from("products").delete().eq("id",id);
+   if(error){toast("Échec de la suppression");return}
+   const paths=imgsOf(p).map(storagePath).filter(Boolean);if(paths.length)await sb.storage.from("products").remove(paths);
+   items=items.filter(x=>x.id!==id);render();toast("Produit supprimé");
+  },{once:true});
+ }
+});
+$("#list").addEventListener("change",e=>{const c=e.target.closest("[data-on]");if(!c)return;const id=c.closest("[data-id]").dataset.id;patch(id,{online:c.checked},c.checked?"Produit affiché":"Produit masqué")});
+
+/* form */
+function storagePath(u){const m=String(u||"").match(/\/storage\/v1\/object\/public\/products\/(.+)$/);return m?decodeURIComponent(m[1]):null}
+const fc2sel=()=>$("#fcol").value;
+function openForm(p){
+ editId=p?.id||null;$("#ph").value="";$("#ferr").textContent="";
+ gal=imgsOf(p).map(u=>({url:u}));drawGal();
+ $("#dt").textContent=p?"Modifier le produit":"Nouveau produit";
+ $("#nm").value=p?.name||"";fillColSelects(p?.category||(fc2sel()||cols[0]?.name||""));$("#pr").value=p?.price??"";$("#st").value=p?.stock??1;$("#ds").value=p?.description||"";$("#on").checked=p?p.online:true;$("#so").value=p?.sort??0;
+ $("#dlg").showModal();
+}
+function drawGal(){
+ $("#pc").textContent=`${gal.length} / ${MAXPH}`;
+ $("#gal").innerHTML=gal.map((x,i)=>`<figure><img src="${esc(x.blob?x.prev:safeImg(x.url))}" alt="Photo ${i+1}">${i===0?'<span class="main">Principale</span>':""}<div class="tools"><button type="button" data-mv="${i}" ${i===0?"disabled":""} aria-label="Mettre en premier" title="Mettre en premier">★</button><button type="button" data-rm="${i}" aria-label="Retirer la photo" title="Retirer">✕</button></div></figure>`).join("");
+ $(".addph").hidden=gal.length>=MAXPH;
+}
+$("#gal").addEventListener("click",e=>{
+ const m=e.target.closest("[data-mv]"),r=e.target.closest("[data-rm]");
+ if(m){const [x]=gal.splice(+m.dataset.mv,1);gal.unshift(x);drawGal()}
+ if(r){gal.splice(+r.dataset.rm,1);drawGal()}
+});
+$("#addb").onclick=()=>openForm(null);
+$("#cancel").onclick=()=>$("#dlg").close();
+$("#ph").addEventListener("change",async()=>{
+ const fs=[...$("#ph").files];$("#ph").value="";$("#ferr").textContent="";
+ for(const f of fs){
+  if(gal.length>=MAXPH){$("#ferr").textContent=`Maximum ${MAXPH} photos par produit.`;break}
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type)){$("#ferr").textContent="Format accepté : JPG, PNG ou WEBP.";continue}
+  try{const b=await shrink(f);gal.push({blob:b,prev:URL.createObjectURL(b)});drawGal()}catch{$("#ferr").textContent="Impossible de lire une des photos."}
+ }
+});
+async function shrink(f){
+ const bm=await createImageBitmap(f);const k=Math.min(1,(DEMO?700:1200)/Math.max(bm.width,bm.height));
+ const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);
+ c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+ return await new Promise((ok,ko)=>c.toBlob(b=>b?ok(b):ko(),"image/jpeg",DEMO?.75:.85));
+}
+$("#pf").addEventListener("submit",async e=>{
+ e.preventDefault();const err=$("#ferr"),b=$("#save");
+ const row={name:$("#nm").value.trim(),category:($("#ct").value&&$("#ct").value!=="__new")?$("#ct").value:"",description:$("#ds").value.trim(),price:Math.max(0,Math.round(+$("#pr").value||0)),stock:Math.max(0,Math.floor(+$("#st").value||0)),online:$("#on").checked,sort:Math.floor(+$("#so").value||0)};
+ if(!row.name){err.textContent="Le nom est obligatoire.";return}
+ if(!row.category){err.textContent="Choisissez une collection.";return}
+ if($("#pr").value===""){err.textContent="Le prix est obligatoire.";return}
+ if(!gal.length){err.textContent="Ajoutez au moins une photo du produit.";return}
+ b.disabled=true;err.textContent="";
+ try{
+  const urls=[];let n=0;
+  for(const x of gal){
+   if(x.url){urls.push(x.url);continue}
+   b.textContent=`Envoi des photos… ${++n}/${gal.filter(y=>y.blob).length}`;
+   const path=`${crypto.randomUUID()}.jpg`;
+   const up=await sb.storage.from("products").upload(path,x.blob,{contentType:"image/jpeg",cacheControl:"31536000",upsert:false});
+   if(up.error)throw up.error;
+   x.url=sb.storage.from("products").getPublicUrl(path).data.publicUrl;delete x.blob;urls.push(x.url);
+  }
+  b.textContent="Enregistrement…";
+  row.images=urls;row.image_url=urls[0];
+  const before=editId?imgsOf(items.find(p=>p.id===editId)):[];
+  if(editId){const ok=await patch(editId,row,"Produit modifié");if(!ok)throw 0}
+  else{const {data,error}=await sb.from("products").insert(row).select().single();if(error)throw error;items=[data,...items];render();toast("Produit ajouté ✓")}
+  const gone=before.filter(u=>!urls.includes(u)).map(storagePath).filter(Boolean);
+  if(gone.length)await sb.storage.from("products").remove(gone);
+  $("#dlg").close();
+ }catch(x){err.textContent=(x&&x.message)||"L'enregistrement a échoué. Réessayez."}
+ b.disabled=false;b.textContent="Enregistrer";
+});
+
+start();
+}
+</script>
+</body>
+</html>
