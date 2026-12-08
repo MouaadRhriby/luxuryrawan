@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS products (
   stock       INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),
   images      TEXT NOT NULL DEFAULT '[]',          -- JSON : liste d'URLs, la 1re = principale
   colors      TEXT NOT NULL DEFAULT '[]',          -- JSON : [{"n":"Noir","h":"#1c1c1c"}]
+  sizes       TEXT NOT NULL DEFAULT '[]',          -- JSON : ["S","M","L"]
   online      INTEGER NOT NULL DEFAULT 1,
   sort        INTEGER NOT NULL DEFAULT 0,
   created_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),

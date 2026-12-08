@@ -7,6 +7,7 @@
 const SESSION_DAYS = 30;
 const MAX_PHOTOS = 8;
 const MAX_COLORS = 20;
+const MAX_SIZES = 20;
 const MAX_UPLOAD = 5 * 1024 * 1024;
 const LOGIN_WINDOW = 15 * 60 * 1000;
 const LOGIN_MAX_FAILS = 8;
@@ -122,9 +123,12 @@ function rowOut(r) {
   let colors = [];
   try { colors = JSON.parse(r.colors || "[]"); } catch {}
   if (!Array.isArray(colors)) colors = [];
+  let sizes = [];
+  try { sizes = JSON.parse(r.sizes || "[]"); } catch {}
+  if (!Array.isArray(sizes)) sizes = [];
   return {
     id: r.id, name: r.name, category: r.category, description: r.description,
-    price: r.price, stock: r.stock, images, image_url: images[0] || null, colors,
+    price: r.price, stock: r.stock, images, image_url: images[0] || null, colors, sizes,
     online: !!r.online, sort: r.sort, created_at: r.created_at, updated_at: r.updated_at,
   };
 }
@@ -187,6 +191,12 @@ function readProduct(b, env, url, partial) {
     if (!clean.every((c) => c.n && /^#[0-9a-f]{6}$/.test(c.h))) err("Couleur invalide (nom + code couleur).");
     out.colors = JSON.stringify(clean);
   }
+  if (!partial || "sizes" in b) {
+    const ss = Array.isArray(b.sizes) ? b.sizes : [];
+    if (ss.length > MAX_SIZES) err(`Maximum ${MAX_SIZES} tailles.`);
+    const clean = [...new Set(ss.map((x) => String(x ?? "").trim().slice(0, 20)).filter(Boolean))];
+    out.sizes = JSON.stringify(clean);
+  }
   return out;
 }
 async function createProduct(req, env, url) {
@@ -196,8 +206,8 @@ async function createProduct(req, env, url) {
   await ensureCollection(env, d.category);
   const id = randomB64(9);
   await env.DB.prepare(
-    "INSERT INTO products (id,name,category,description,price,stock,images,colors,online,sort) VALUES (?,?,?,?,?,?,?,?,?,?)"
-  ).bind(id, d.name, d.category, d.description, d.price, d.stock, d.images, d.colors, d.online, d.sort).run();
+    "INSERT INTO products (id,name,category,description,price,stock,images,colors,sizes,online,sort) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+  ).bind(id, d.name, d.category, d.description, d.price, d.stock, d.images, d.colors, d.sizes, d.online, d.sort).run();
   const r = await env.DB.prepare("SELECT * FROM products WHERE id = ?").bind(id).first();
   return json(rowOut(r), 201);
 }
@@ -466,17 +476,24 @@ async function createOrder(req, env) {
 
   const ids = [...new Set(raw.map((x) => txt(x?.id, 64)).filter(Boolean))];
   const ph = ids.map(() => "?").join(",");
-  const rows = ids.length ? (await env.DB.prepare(`SELECT id, name, price, images, online FROM products WHERE id IN (${ph})`).bind(...ids).all()).results : [];
+  const rows = ids.length ? (await env.DB.prepare(`SELECT id, name, price, images, colors, sizes, online FROM products WHERE id IN (${ph})`).bind(...ids).all()).results : [];
   const byId = Object.fromEntries(rows.map((r) => [r.id, r]));
   const items = [];
   for (const x of raw) {
     const r = byId[txt(x?.id, 64)];
     const q = Math.floor(+x?.q || 0);
     if (!r || !r.online || !(r.price > 0) || q < 1 || q > 99) return json({ error: "article indisponible" }, 400);
-    let img = "";
+    let img = "", pc = [], ps = [];
     try { img = JSON.parse(r.images || "[]")[0] || ""; } catch {}
-    const f = items.find((i) => i.id === r.id);
-    if (f) f.q = Math.min(99, f.q + q); else items.push({ id: r.id, name: r.name, price: r.price, q, img });
+    try { pc = JSON.parse(r.colors || "[]"); } catch {}
+    try { ps = JSON.parse(r.sizes || "[]"); } catch {}
+    const cn = txt(x?.c, 30), sz = txt(x?.s, 20);
+    const col = Array.isArray(pc) && pc.length ? pc.find((c) => c.n === cn) : null;
+    if (Array.isArray(pc) && pc.length && !col) return json({ error: `Choisissez une couleur pour « ${r.name} ».` }, 400);
+    if (Array.isArray(ps) && ps.length && !ps.includes(sz)) return json({ error: `Choisissez une taille pour « ${r.name} ».` }, 400);
+    const c = col ? col.n : "", ch = col ? col.h : "", s = Array.isArray(ps) && ps.length ? sz : "";
+    const f = items.find((i) => i.id === r.id && i.c === c && i.s === s);
+    if (f) f.q = Math.min(99, f.q + q); else items.push({ id: r.id, name: r.name, price: r.price, q, img, c, ch, s });
   }
   const sub = items.reduce((t, i) => t + i.price * i.q, 0);
   const del = mode === "ret" ? 0 : DELIVERY;

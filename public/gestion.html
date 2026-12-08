@@ -162,6 +162,17 @@ dialog form{padding:22px;display:grid;gap:14px}
 .oph{display:grid;grid-template-columns:56px minmax(0,1fr) repeat(4,minmax(70px,auto));gap:12px;padding:0 14px;font-size:12px;color:var(--soft);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .oph span:nth-child(n+3){text-align:right}
 @media(max-width:700px){.odb{grid-template-columns:1fr}.opr{grid-template-columns:52px minmax(0,1fr) repeat(2,auto)}.opr .c.x{display:none}.oph{display:none}.oft .del{margin-left:0}}
+.spre{display:grid;gap:6px}
+.spre div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.spre small{width:100%;font-size:12px;color:var(--soft);font-weight:600}
+.spre button{min-width:40px;height:34px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer;color:var(--ink)}
+.spre button.on{background:var(--ink);color:#f6f0e7;border-color:var(--ink)}
+.sadd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.sadd button{height:44px;padding:0 14px;border-radius:12px;border:0;background:var(--ink);color:#f6f0e7;font-weight:700;cursor:pointer}
+.schip{min-width:30px;justify-content:center;padding-left:10px}
+.opr .n small.vb{margin-top:4px;color:var(--ink);font-weight:600}.opr .n small.vb b{font-size:13px}
+.vtag{display:inline-flex;align-items:center;gap:5px;margin:3px 6px 0 0;padding:2px 8px;border-radius:99px;background:#f3e9da;font-size:12px;font-weight:700;color:var(--ink)}
+.vtag .dot{width:12px;height:12px}
 </style>
 </head>
 <body>
@@ -252,6 +263,12 @@ dialog form{padding:22px;display:grid;gap:14px}
    <div class="cchips" id="cchips"></div>
    <div class="cpre" id="cpre" aria-label="Couleurs rapides"></div>
    <div class="cadd"><input type="color" id="cco" value="#8b5a2b" aria-label="Choisir la couleur"><input id="cnm" maxlength="30" placeholder="Nom de la couleur (ex : Camel)" aria-label="Nom de la couleur"><button type="button" id="cadd">+ Ajouter</button></div>
+  </div>
+  <div class="colsx" role="group" aria-labelledby="slab">
+   <b id="slab">Tailles disponibles <span style="font-weight:400;color:var(--soft)">· facultatif</span></b>
+   <div class="cchips" id="schips"></div>
+   <div class="spre" id="spre" aria-label="Tailles rapides"></div>
+   <div class="sadd"><input id="snm" maxlength="20" placeholder="Autre taille (ex : 38, XL, 30 cm)" aria-label="Nouvelle taille"><button type="button" id="sadd">+ Ajouter</button></div>
   </div>
   <label class="sw"><input id="on" type="checkbox" checked>Afficher sur le site</label>
   <p class="err" id="ferr" role="alert"></p>
@@ -455,7 +472,7 @@ const fc2sel=()=>$("#fcol").value;
 function openForm(p){
  editId=p?.id||null;$("#ph").value="";$("#ferr").textContent="";
  gal=imgsOf(p).map(u=>({url:u}));drawGal();
- pcols=(Array.isArray(p?.colors)?p.colors:[]).map(c=>({n:c.n,h:c.h}));drawCols();$("#cnm").value="";
+ pcols=(Array.isArray(p?.colors)?p.colors:[]).map(c=>({n:c.n,h:c.h}));drawCols();$("#cnm").value="";psizes=(Array.isArray(p?.sizes)?p.sizes:[]).slice();drawSizes();$("#snm").value="";
  $("#dt").textContent=p?"Modifier le produit":"Nouveau produit";
  $("#nm").value=p?.name||"";fillColSelects(p?.category||(fc2sel()||cols[0]?.name||""));$("#pr").value=p?.price??"";$("#st").value=p?.stock??1;$("#ds").value=p?.description||"";$("#on").checked=p?p.online:true;$("#so").value=p?.sort??0;
  $("#dlg").showModal();
@@ -488,7 +505,7 @@ async function shrink(f){
 }
 $("#pf").addEventListener("submit",async e=>{
  e.preventDefault();const err=$("#ferr"),b=$("#save");
- const row={name:$("#nm").value.trim(),category:($("#ct").value&&$("#ct").value!=="__new")?$("#ct").value:"",description:$("#ds").value.trim(),price:Math.max(0,Math.round(+$("#pr").value||0)),stock:Math.max(0,Math.floor(+$("#st").value||0)),online:$("#on").checked,sort:Math.floor(+$("#so").value||0),colors:pcols.map(c=>({n:c.n,h:c.h}))};
+ const row={name:$("#nm").value.trim(),category:($("#ct").value&&$("#ct").value!=="__new")?$("#ct").value:"",description:$("#ds").value.trim(),price:Math.max(0,Math.round(+$("#pr").value||0)),stock:Math.max(0,Math.floor(+$("#st").value||0)),online:$("#on").checked,sort:Math.floor(+$("#so").value||0),colors:pcols.map(c=>({n:c.n,h:c.h})),sizes:psizes.slice()};
  if(!row.name){err.textContent="Le nom est obligatoire.";return}
  if(!row.category){err.textContent="Choisissez une collection.";return}
  if($("#pr").value===""){err.textContent="Le prix est obligatoire.";return}
@@ -538,8 +555,24 @@ $("#cadd").onclick=()=>{const n=$("#cnm").value.trim();if(!n){$("#cnm").focus();
 $("#cnm").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#cadd").click()}});
 const miniCols=p=>{const c=Array.isArray(p.colors)?p.colors.filter(x=>okHex(x.h)):[];return c.length?`<div class="cmini" title="${esc(c.map(x=>x.n).join(", "))}">${c.slice(0,8).map(x=>`<span class="dot" style="background:${x.h}"></span>`).join("")}${c.length>8?`<small>+${c.length-8}</small>`:""}</div>`:""};
 
+/* ---- tailles ---- */
+const SPRE=[["Vêtements",["XS","S","M","L","XL","XXL"]],["Pointures",["35","36","37","38","39","40","41","42"]],["Sacs",["Mini","Petit","Moyen","Grand"]]];
+let psizes=[];
+function drawSizes(){
+ $("#schips").innerHTML=psizes.length?psizes.map((z,i)=>`<span class="cchip schip">${esc(z)}<button type="button" data-srm="${i}" aria-label="Retirer la taille ${esc(z)}">✕</button></span>`).join(""):'<span style="font-size:13px;color:var(--soft)">Aucune taille. Laissez vide si le produit a une taille unique.</span>';
+ $("#spre").querySelectorAll("[data-sz]").forEach(b=>b.classList.toggle("on",psizes.includes(b.dataset.sz)));
+}
+function addSize(z){z=String(z||"").trim().slice(0,20);if(!z)return false;if(psizes.length>=20){$("#ferr").textContent="Maximum 20 tailles.";return false}
+ if(psizes.some(x=>x.toLowerCase()===z.toLowerCase()))return false;psizes.push(z);drawSizes();return true}
+$("#spre").innerHTML=SPRE.map(([g,l])=>`<div><small>${g}</small>${l.map(z=>`<button type="button" data-sz="${esc(z)}">${esc(z)}</button>`).join("")}</div>`).join("");
+$("#spre").addEventListener("click",e=>{const b=e.target.closest("[data-sz]");if(!b)return;const i=psizes.indexOf(b.dataset.sz);if(i>=0){psizes.splice(i,1);drawSizes()}else addSize(b.dataset.sz)});
+$("#schips").addEventListener("click",e=>{const b=e.target.closest("[data-srm]");if(b){psizes.splice(+b.dataset.srm,1);drawSizes()}});
+$("#sadd").onclick=()=>{const z=$("#snm").value.trim();if(!z){$("#snm").focus();return}if(addSize(z)){$("#snm").value="";$("#ferr").textContent=""}};
+$("#snm").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#sadd").click()}});
+
 /* ---- commandes ---- */
 let orders=[],oview="l",oprodF="";
+const vtags=i=>(i.c||i.s)?`<span style="display:block">${i.c?`<span class="vtag"><span class="dot" style="background:${okHex(i.ch)?i.ch:"#ccc"}"></span>${esc(i.c)}</span>`:""}${i.s?`<span class="vtag">Taille ${esc(i.s)}</span>`:""}</span>`:"";
 const OST={nouvelle:"Nouvelle",confirmee:"Confirmée",livree:"Livrée",annulee:"Annulée"};
 const fdate=t=>new Date(t).toLocaleString("fr-MA",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
 const waNum=p=>{let d=String(p||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.startsWith("0"))d="212"+d.slice(1);return d};
@@ -568,7 +601,7 @@ function renderOrders(){
  if(oview==="l"){
   $("#olist").innerHTML=list.length?list.map(o=>`<article class="od st-${o.status}" data-oid="${esc(o.id)}">
   <div class="odh"><div><b>${esc(o.id)}</b><time datetime="${new Date(o.created_at).toISOString()}">${fdate(o.created_at)}</time></div><span class="pill ${o.status}">${OST[o.status]||esc(o.status)}${o.status==="annulee"&&o.cancelled_by?` · par ${o.cancelled_by==="client"?"la cliente":"la boutique"}`:""}</span></div>
-  <div class="odb"><div class="oit">${o.items.map(i=>`<div class="oi"><img src="${esc(safeImg(i.img))}" alt="" loading="lazy"><div class="n">${esc(i.name)}<small>${i.q} × ${dh(i.price)}</small></div><span class="t">${dh(i.price*i.q)}</span></div>`).join("")}
+  <div class="odb"><div class="oit">${o.items.map(i=>`<div class="oi"><img src="${esc(safeImg(i.img))}" alt="" loading="lazy"><div class="n">${esc(i.name)}${vtags(i)}<small>${i.q} × ${dh(i.price)}</small></div><span class="t">${dh(i.price*i.q)}</span></div>`).join("")}
    <div class="otot"><div><span>Sous-total</span><span>${dh(o.sub)}</span></div><div><span>${o.mode==="ret"?"Retrait en boutique":"Livraison"}</span><span>${o.del?dh(o.del):"Gratuit"}</span></div><div class="g"><span>Total</span><span>${dh(o.total)}</span></div></div></div>
    <div class="ocl"><span class="nm">${esc(o.name)}</span><a href="tel:${esc(o.phone.replace(/[^\d+]/g,""))}">📞 ${esc(o.phone)}</a><span>📍 ${esc(o.city||"—")}</span>${o.addr?`<span>🏠 ${esc(o.addr)}</span>`:""}<span>🚚 ${o.mode==="ret"?"Retrait en boutique":"Livraison à domicile"}</span>${o.note?`<div class="nt">📝 ${esc(o.note)}</div>`:""}</div></div>
   <div class="oft"><label class="sr" for="os-${esc(o.id)}">Statut</label><select id="os-${esc(o.id)}" data-ost>${Object.entries(OST).map(([k,v])=>`<option value="${k}" ${k===o.status?"selected":""}>${v}</option>`).join("")}</select>
@@ -578,10 +611,10 @@ function renderOrders(){
  }else{
   const m={};
   for(const o of per){if(st&&o.status!==st)continue;for(const i of o.items){const x=m[i.id]||(m[i.id]={id:i.id,name:i.name,img:i.img,orders:0,q:0,ql:0,ca:0,cx:0});x.name=i.name;x.img=i.img||x.img;
-   if(o.status==="annulee"){x.cx+=i.q;continue}x.orders++;x.q+=i.q;if(o.status==="livree"){x.ql+=i.q;x.ca+=i.q*i.price}}}
+   if(o.status==="annulee"){x.cx+=i.q;continue}x.orders++;x.q+=i.q;if(i.c||i.s){x.v=x.v||{};const k=[i.c,i.s&&("T. "+i.s)].filter(Boolean).join(" · ");x.v[k]=(x.v[k]||0)+i.q}if(o.status==="livree"){x.ql+=i.q;x.ca+=i.q*i.price}}}
   const rows=Object.values(m).filter(x=>!q||x.name.toLowerCase().includes(q)).sort((a,b)=>b.q-a.q||b.ca-a.ca);
   const cur=id=>items.find(p=>p.id===id);
-  $("#oprod").innerHTML=rows.length?`<div class="oph"><span></span><span>Produit</span><span>Commandes</span><span>Qté commandée</span><span>Livrés</span><span>CA livré</span></div>`+rows.map(x=>{const p=cur(x.id);return `<button type="button" class="opr" data-opid="${esc(x.id)}"><img src="${esc(safeImg(p?.image_url||x.img))}" alt="" loading="lazy"><span class="n">${esc(p?.name||x.name)}<small>${p?`Stock actuel : ${p.stock}`:"Produit supprimé"}${x.cx?` · ${x.cx} annulé(s)`:""}</small></span><span class="c x">Commandes<b>${x.orders}</b></span><span class="c">Qté<b>${x.q}</b></span><span class="c x">Livrés<b>${x.ql}</b></span><span class="c">CA livré<b>${dh(x.ca)}</b></span></button>`}).join(""):'<p class="empty">Aucune vente pour cette période.</p>';
+  $("#oprod").innerHTML=rows.length?`<div class="oph"><span></span><span>Produit</span><span>Commandes</span><span>Qté commandée</span><span>Livrés</span><span>CA livré</span></div>`+rows.map(x=>{const p=cur(x.id);return `<button type="button" class="opr" data-opid="${esc(x.id)}"><img src="${esc(safeImg(p?.image_url||x.img))}" alt="" loading="lazy"><span class="n">${esc(p?.name||x.name)}<small>${p?`Stock actuel : ${p.stock}`:"Produit supprimé"}${x.cx?` · ${x.cx} annulé(s)`:""}</small>${x.v?`<small class="vb">${Object.entries(x.v).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${esc(k)} : <b>${n}</b>`).join(" &nbsp;·&nbsp; ")}</small>`:""}</span><span class="c x">Commandes<b>${x.orders}</b></span><span class="c">Qté<b>${x.q}</b></span><span class="c x">Livrés<b>${x.ql}</b></span><span class="c">CA livré<b>${dh(x.ca)}</b></span></button>`}).join(""):'<p class="empty">Aucune vente pour cette période.</p>';
  }
 }
 $("#ovl").onclick=()=>{oview="l";renderOrders()};$("#ovp").onclick=()=>{oview="p";renderOrders()};

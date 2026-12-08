@@ -11,7 +11,9 @@
     "db:colors": "wrangler d1 execute rawan-luxury-db --remote --file=migrations/003_colors.sql",
     "db:colors:local": "wrangler d1 execute rawan-luxury-db --local --file=migrations/003_colors.sql",
     "db:orders": "wrangler d1 execute rawan-luxury-db --remote --file=migrations/004_orders.sql",
-    "db:orders:local": "wrangler d1 execute rawan-luxury-db --local --file=migrations/004_orders.sql"
+    "db:orders:local": "wrangler d1 execute rawan-luxury-db --local --file=migrations/004_orders.sql",
+    "db:sizes": "wrangler d1 execute rawan-luxury-db --remote --file=migrations/005_sizes.sql",
+    "db:sizes:local": "wrangler d1 execute rawan-luxury-db --local --file=migrations/005_sizes.sql"
   },
   "devDependencies": {
     "wrangler": "4.162.0"
