@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS products (
   price       INTEGER NOT NULL DEFAULT 0 CHECK (price >= 0),
   stock       INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),
   images      TEXT NOT NULL DEFAULT '[]',          -- JSON : liste d'URLs, la 1re = principale
+  colors      TEXT NOT NULL DEFAULT '[]',          -- JSON : [{"n":"Noir","h":"#1c1c1c"}]
   online      INTEGER NOT NULL DEFAULT 1,
   sort        INTEGER NOT NULL DEFAULT 0,
   created_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
@@ -86,3 +87,27 @@ INSERT OR IGNORE INTO products (id, name, category, description, price, stock, i
  ('cabas-zippe-pochette-noir','Cabas zippé + pochette — Noir','Cabas','Grand cabas noir zippé, anses longues pour l''épaule, livré avec sa pochette assortie (plusieurs couleurs de pochette disponibles). Idéal pour le travail et les cours.',0,10,'["img/products/rl70.jpg", "img/products/rl74.jpg", "img/products/rl76.jpg"]',27),
  ('cabas-zippe-pochette-rose','Cabas zippé + pochette — Rose','Cabas','Grand cabas rose zippé, anses longues pour l''épaule, livré avec sa pochette bordeaux. Léger, pratique et coloré.',0,10,'["img/products/rl72.jpg"]',28),
  ('sac-seau-bandouliere-imprime','Sac seau bandoulière imprimé','Sacs à main','Sac seau porté épaule en toile imprimée avec finitions cuir, bandoulière réglable. Existe aussi en noir uni.',0,10,'["img/products/rl75.jpg"]',29);
+CREATE TABLE IF NOT EXISTS orders (
+  id            TEXT PRIMARY KEY,                 -- ex : RL-AB12CD (même numéro que sur WhatsApp)
+  created_at    INTEGER NOT NULL,
+  updated_at    INTEGER NOT NULL,
+  status        TEXT NOT NULL DEFAULT 'nouvelle', -- nouvelle | confirmee | livree | annulee
+  name          TEXT NOT NULL,
+  phone         TEXT NOT NULL,
+  city          TEXT NOT NULL DEFAULT '',
+  addr          TEXT NOT NULL DEFAULT '',
+  note          TEXT NOT NULL DEFAULT '',
+  mode          TEXT NOT NULL DEFAULT 'liv',      -- liv (livraison) | ret (retrait en boutique)
+  items         TEXT NOT NULL DEFAULT '[]',       -- JSON : [{id,name,price,q,img}]
+  sub           INTEGER NOT NULL DEFAULT 0,
+  del           INTEGER NOT NULL DEFAULT 0,
+  total         INTEGER NOT NULL DEFAULT 0,
+  admin_note    TEXT NOT NULL DEFAULT '',
+  cancelled_by  TEXT NOT NULL DEFAULT '',         -- '' | client | boutique
+  stock_applied INTEGER NOT NULL DEFAULT 0,       -- 1 = stock déjà retiré
+  token_hash    TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS orders_created ON orders (created_at DESC);
+CREATE INDEX IF NOT EXISTS orders_status ON orders (status);
+CREATE TABLE IF NOT EXISTS order_hits (ip TEXT NOT NULL, at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS order_hits_ip ON order_hits (ip, at);

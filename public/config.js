@@ -1,6 +1,7 @@
 // Réglages du site Rawan Luxury
 window.RL_CONFIG = {
-  whatsapp: "212779441476", // numéro qui reçoit les commandes (format international, sans +)
+  whatsapp: "212779441476",
+  metaPixel: "1640383128118734", // numéro qui reçoit les commandes (format international, sans +)
   delivery: 35,             // frais de livraison en DH
   // Bande promo rouge tout en haut. on:false pour la cacher après les fêtes.
   promo: {

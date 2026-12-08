@@ -7,7 +7,11 @@
     "deploy": "wrangler deploy",
     "db:init": "wrangler d1 execute rawan-luxury-db --remote --file=schema.sql",
     "db:init:local": "wrangler d1 execute rawan-luxury-db --local --file=schema.sql",
-    "db:migrate": "wrangler d1 execute rawan-luxury-db --remote --file=migrations/002_collections.sql"
+    "db:migrate": "wrangler d1 execute rawan-luxury-db --remote --file=migrations/002_collections.sql",
+    "db:colors": "wrangler d1 execute rawan-luxury-db --remote --file=migrations/003_colors.sql",
+    "db:colors:local": "wrangler d1 execute rawan-luxury-db --local --file=migrations/003_colors.sql",
+    "db:orders": "wrangler d1 execute rawan-luxury-db --remote --file=migrations/004_orders.sql",
+    "db:orders:local": "wrangler d1 execute rawan-luxury-db --local --file=migrations/004_orders.sql"
   },
   "devDependencies": {
     "wrangler": "4.162.0"

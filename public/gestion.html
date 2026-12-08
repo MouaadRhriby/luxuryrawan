@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2e2620">
 <meta name="robots" content="noindex">
 <title>Gestion · Rawan Luxury</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -103,6 +104,64 @@ dialog form{padding:22px;display:grid;gap:14px}
 .toast.on{opacity:1}
 .note{background:#d9b58c26;border:1px solid #d9b58c66;border-radius:14px;padding:14px 16px;font-size:14px}
 @media(max-width:600px){.brand small{display:none}.kpis{gap:8px}.kpi b{font-size:21px}.two{grid-template-columns:1fr}.list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.it h3{font-size:18px}.it .bd{padding:10px}.qty button{width:36px}.acts{grid-template-columns:1fr}}
+/* couleurs produit */
+.colsx{display:grid;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fffdf9}
+.colsx>b{font-size:14px}
+.cchips{display:flex;flex-wrap:wrap;gap:8px;min-height:8px}
+.cchip{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 4px;border-radius:99px;background:#f6efe4;border:1px solid var(--line);font-size:13px;font-weight:600}
+.cchip button{width:22px;height:22px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:12px;line-height:1;color:var(--ink)}
+.dot{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px #0000002e,0 1px 3px #0002}
+.cadd{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:8px;align-items:center}
+.cadd input[type=color]{width:48px;height:44px;padding:2px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.cadd button{height:44px;padding:0 14px;border-radius:12px;border:0;background:var(--ink);color:#f6f0e7;font-weight:700;cursor:pointer}
+.cpre{display:flex;flex-wrap:wrap;gap:8px}
+.cpre button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;cursor:pointer;box-shadow:0 0 0 1px #00000026,0 2px 6px #0002;padding:0}
+.cpre button:hover{transform:scale(1.12)}
+.cmini{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.cmini .dot{width:14px;height:14px}
+.cmini small{font-size:11px;color:var(--soft)}
+/* commandes */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nb{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:6px;border-radius:99px;background:#b3202a;color:#fff;font-size:12px;font-weight:800}
+.btn.ghost2{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:#efe4d3;margin:4px 0 10px}
+.seg button{min-height:40px;padding:0 18px;border-radius:99px;border:0;background:transparent;font-weight:700;color:var(--ink);cursor:pointer}
+.seg button[aria-selected=true]{background:#fffdf9;box-shadow:0 2px 8px rgba(46,38,32,.12)}
+.opf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px 8px 14px;border-radius:14px;background:#f3e9da;font-size:14px;font-weight:600}
+.opf button{border:0;background:#fffdf9;border-radius:99px;padding:6px 12px;font-weight:700;cursor:pointer;color:var(--ink)}
+.olist{display:grid;gap:14px}
+.od{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(46,38,32,.06)}
+.od.st-nouvelle{border-left:5px solid #c9a24a}.od.st-confirmee{border-left:5px solid #3f6b46}.od.st-livree{border-left:5px solid #2e2620}.od.st-annulee{border-left:5px solid #b3202a;opacity:.78}
+.odh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:#fbf6ee}
+.odh b{font-size:16px;letter-spacing:.02em}.odh time{font-size:13px;color:var(--soft);margin-left:8px}
+.pill{display:inline-block;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.03em}
+.pill.nouvelle{background:#f6e7bf;color:#7a5a12}.pill.confirmee{background:#dcebdc;color:#2c5233}.pill.livree{background:#2e2620;color:#f6f0e7}.pill.annulee{background:#f4d6d8;color:#8d1a22}
+.odb{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;padding:14px 16px}
+.oit{display:grid;gap:10px}
+.oi{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center}
+.oi img{width:52px;height:62px;border-radius:10px;object-fit:cover;background:#efe6d9}
+.oi .n{font-weight:700;font-size:14px;line-height:1.3}.oi .n small{display:block;font-weight:500;color:var(--soft)}
+.oi .t{font-weight:800;white-space:nowrap}
+.otot{display:grid;gap:4px;border-top:1px dashed var(--line);padding-top:8px;font-size:14px}
+.otot div{display:flex;justify-content:space-between}.otot .g{font-size:17px;font-weight:800}
+.ocl{display:grid;gap:6px;font-size:14px;align-content:start}
+.ocl .nm{font-size:17px;font-weight:800}
+.ocl a{color:var(--ink);font-weight:700}
+.ocl .nt{background:#f6efe4;border-radius:10px;padding:8px 10px;font-size:13px}
+.oft{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 16px;border-top:1px solid var(--line);background:#fbf6ee}
+.oft select{min-height:42px;border-radius:12px;padding:0 10px;font-weight:700}
+.oft .wa{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:12px;background:#1faa59;color:#fff;font-weight:700;text-decoration:none}
+.oft .del{min-height:42px;padding:0 14px;border-radius:12px;border:1px solid #e3b7bb;background:#fff;color:#a3222c;font-weight:700;cursor:pointer;margin-left:auto}
+.oft input{flex:1 1 200px;min-height:42px;border-radius:12px;padding:0 12px}
+.oprod{display:grid;gap:10px}
+.opr{display:grid;grid-template-columns:56px minmax(0,1fr) repeat(4,minmax(70px,auto));gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.opr:hover{border-color:var(--bz)}
+.opr img{width:56px;height:66px;border-radius:10px;object-fit:cover;background:#efe6d9}
+.opr .n{font-weight:800;line-height:1.3}.opr .n small{display:block;font-weight:500;color:var(--soft);font-size:12px}
+.opr .c{text-align:right;font-size:12px;color:var(--soft)}.opr .c b{display:block;font-size:18px;color:var(--ink)}
+.oph{display:grid;grid-template-columns:56px minmax(0,1fr) repeat(4,minmax(70px,auto));gap:12px;padding:0 14px;font-size:12px;color:var(--soft);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.oph span:nth-child(n+3){text-align:right}
+@media(max-width:700px){.odb{grid-template-columns:1fr}.opr{grid-template-columns:52px minmax(0,1fr) repeat(2,auto)}.opr .c.x{display:none}.oph{display:none}.oft .del{margin-left:0}}
 </style>
 </head>
 <body>
@@ -137,11 +196,25 @@ dialog form{padding:22px;display:grid;gap:14px}
  </form>
 
  <section id="app" hidden>
-  <div class="tabs" role="tablist"><button type="button" role="tab" id="tabp" aria-selected="true">Produits</button><button type="button" role="tab" id="tabc" aria-selected="false">Collections</button></div>
+  <div class="tabs" role="tablist"><button type="button" role="tab" id="tabp" aria-selected="true">Produits</button><button type="button" role="tab" id="tabc" aria-selected="false">Collections</button><button type="button" role="tab" id="tabo" aria-selected="false">Commandes <span class="nb" id="onb" hidden></span></button></div>
   <div id="pcols" hidden>
    <div class="chead2"><h1>Mes collections</h1><button class="btn gold" type="button" id="addc">+ Nouvelle collection</button></div>
    <p style="margin:0 0 14px;color:var(--soft);font-size:14px">Chaque collection regroupe un type de produits (sacs, chaussures…). Elle apparaît sur le site dès qu'elle contient au moins un produit en ligne.</p>
    <div class="clist" id="clist"></div>
+  </div>
+  <div id="pords" hidden>
+   <div class="chead2"><h1>Mes commandes</h1><button class="btn ghost2" type="button" id="oref">↻ Actualiser</button></div>
+   <p style="margin:0 0 14px;color:var(--soft);font-size:14px">Chaque commande confirmée sur WhatsApp depuis le site arrive ici. Passez-la en <b>Confirmée</b> quand vous la validez avec la cliente : le stock est retiré automatiquement (et remis si elle est annulée).</p>
+   <div class="kpis" id="okpis"></div>
+   <div class="seg" role="tablist" aria-label="Vue"><button type="button" id="ovl" aria-selected="true">Commandes</button><button type="button" id="ovp" aria-selected="false">Par produit</button></div>
+   <div class="bar">
+    <input id="oq" type="search" placeholder="Nom, téléphone, n° ou produit" aria-label="Rechercher une commande">
+    <select id="ost" aria-label="Statut"><option value="">Tous les statuts</option><option value="nouvelle">Nouvelles</option><option value="confirmee">Confirmées</option><option value="livree">Livrées</option><option value="annulee">Annulées</option></select>
+    <select id="oper" aria-label="Période"><option value="">Toute la période</option><option value="1">Aujourd'hui</option><option value="7">7 derniers jours</option><option value="30">30 derniers jours</option><option value="m">Ce mois-ci</option></select>
+   </div>
+   <div id="opf" class="opf" hidden></div>
+   <div id="olist" class="olist"></div>
+   <div id="oprod" class="oprod" hidden></div>
   </div>
   <div id="pprods">
   <h1>Mes produits</h1>
@@ -174,6 +247,12 @@ dialog form{padding:22px;display:grid;gap:14px}
    <label for="st">Stock<input id="st" type="number" min="0" step="1" inputmode="numeric" value="1"></label>
   </div>
   <label for="ds">Description<textarea id="ds" maxlength="1000"></textarea></label>
+  <div class="colsx" role="group" aria-labelledby="clab">
+   <b id="clab">Couleurs disponibles <span style="font-weight:400;color:var(--soft)">· facultatif</span></b>
+   <div class="cchips" id="cchips"></div>
+   <div class="cpre" id="cpre" aria-label="Couleurs rapides"></div>
+   <div class="cadd"><input type="color" id="cco" value="#8b5a2b" aria-label="Choisir la couleur"><input id="cnm" maxlength="30" placeholder="Nom de la couleur (ex : Camel)" aria-label="Nom de la couleur"><button type="button" id="cadd">+ Ajouter</button></div>
+  </div>
   <label class="sw"><input id="on" type="checkbox" checked>Afficher sur le site</label>
   <p class="err" id="ferr" role="alert"></p>
   <div class="foot"><button class="btn ghost" type="button" id="cancel">Annuler</button><button class="btn" type="submit" id="save">Enregistrer</button></div>
@@ -281,8 +360,8 @@ function renderCols(){
  $("#clist").innerHTML=cols.length?cols.map((c,i)=>`<div class="crow" data-cid="${esc(c.id)}"><img src="${esc(safeImg(c.cover))}" alt=""><div><h3>${esc(c.name)}</h3><small>${c.count} produit${c.count>1?"s":""}${c.image?" · photo personnalisée":""}</small></div>
  <div class="cact"><button type="button" data-cmv="-1" ${i===0?"disabled":""} aria-label="Monter">↑</button><button type="button" data-cmv="1" ${i===cols.length-1?"disabled":""} aria-label="Descendre">↓</button><button type="button" data-cedit>Modifier</button><button type="button" class="del" data-cdel>Supprimer</button></div></div>`).join(""):'<p class="empty">Aucune collection. Appuyez sur « + Nouvelle collection ».</p>';
 }
-function showTab(t){tab=t;$("#tabp").setAttribute("aria-selected",t==="p");$("#tabc").setAttribute("aria-selected",t==="c");$("#pprods").hidden=t!=="p";$("#pcols").hidden=t!=="c";$("#addb").hidden=t!=="p";if(t==="c")loadCols()}
-$("#tabp").onclick=()=>showTab("p");$("#tabc").onclick=()=>showTab("c");
+function showTab(t){tab=t;$("#tabp").setAttribute("aria-selected",t==="p");$("#tabc").setAttribute("aria-selected",t==="c");$("#tabo").setAttribute("aria-selected",t==="o");$("#pprods").hidden=t!=="p";$("#pcols").hidden=t!=="c";$("#pords").hidden=t!=="o";$("#addb").hidden=t!=="p";if(t==="c")loadCols();if(t==="o")loadOrders()}
+$("#tabp").onclick=()=>showTab("p");$("#tabc").onclick=()=>showTab("c");$("#tabo").onclick=()=>showTab("o");
 function openCol(c,after){
  cEdit=c||null;cBlob=null;cAfter=after||null;$("#cph").value="";$("#cerr").textContent="";
  $("#cdt").textContent=c?"Modifier la collection":"Nouvelle collection";$("#cn").value=c?.name||"";
@@ -332,7 +411,7 @@ async function load(){
  $("#list").innerHTML='<p class="empty">Chargement…</p>';
  const {data,error}=await sb.from("products").select("*").order("sort",{ascending:true}).order("created_at",{ascending:false});
  if(error){$("#list").innerHTML='<p class="empty">Impossible de charger les produits. Vérifiez la connexion.</p>';return}
- items=data;render();loadCols();
+ items=data;render();loadCols();loadOrders(true);
 }
 function render(){
  const on=items.filter(p=>p.online).length,out=items.filter(p=>p.stock<=0).length;
@@ -340,7 +419,7 @@ function render(){
  const q=$("#q").value.trim().toLowerCase(),f=$("#fc").value;
  const fc2=$("#fcol").value;const list=items.filter(p=>(!fc2||p.category===fc2)&&(!q||(p.name+" "+p.category).toLowerCase().includes(q))&&(!f||(f==="on"&&p.online)||(f==="off"&&!p.online)||(f==="out"&&p.stock<=0)));
  $("#list").innerHTML=list.length?list.map(p=>`<article class="it ${p.online?"":"off"}" data-id="${esc(p.id)}"><div class="ph"><img src="${esc(safeImg(p.image_url))}" alt="" loading="lazy"><span class="tag ${p.online?"on":""}">${p.online?"En ligne":"Masqué"}</span>${p.stock<=0?'<span class="tag out">Épuisé</span>':""}${imgsOf(p).length>1?`<span class="tag n">${imgsOf(p).length} photos</span>`:""}</div>
- <div class="bd"><h3>${esc(p.name)}</h3><div class="row" style="justify-content:space-between"><span class="pr">${p.price>0?dh(p.price):"Prix sur demande"}</span><span style="font-size:13px;color:var(--soft)">${esc(p.category)}</span></div>
+ <div class="bd"><h3>${esc(p.name)}</h3><div class="row" style="justify-content:space-between"><span class="pr">${p.price>0?dh(p.price):"Prix sur demande"}</span><span style="font-size:13px;color:var(--soft)">${esc(p.category)}</span></div>${miniCols(p)}
  <div class="row" style="justify-content:space-between"><div class="qty" aria-label="Stock"><button type="button" data-s="-1" aria-label="Retirer 1 du stock">−</button><output>${p.stock}</output><button type="button" data-s="1" aria-label="Ajouter 1 au stock">+</button></div><label class="sw"><input type="checkbox" data-on ${p.online?"checked":""} aria-label="En ligne"></label></div>
  <div class="acts"><button type="button" data-edit>Modifier</button><button type="button" class="del" data-del>Supprimer</button></div></div></article>`).join(""):`<p class="empty">${items.length?"Aucun produit pour ce filtre.":"Aucun produit. Appuyez sur « Ajouter un produit »."}</p>`;
 }
@@ -376,6 +455,7 @@ const fc2sel=()=>$("#fcol").value;
 function openForm(p){
  editId=p?.id||null;$("#ph").value="";$("#ferr").textContent="";
  gal=imgsOf(p).map(u=>({url:u}));drawGal();
+ pcols=(Array.isArray(p?.colors)?p.colors:[]).map(c=>({n:c.n,h:c.h}));drawCols();$("#cnm").value="";
  $("#dt").textContent=p?"Modifier le produit":"Nouveau produit";
  $("#nm").value=p?.name||"";fillColSelects(p?.category||(fc2sel()||cols[0]?.name||""));$("#pr").value=p?.price??"";$("#st").value=p?.stock??1;$("#ds").value=p?.description||"";$("#on").checked=p?p.online:true;$("#so").value=p?.sort??0;
  $("#dlg").showModal();
@@ -408,7 +488,7 @@ async function shrink(f){
 }
 $("#pf").addEventListener("submit",async e=>{
  e.preventDefault();const err=$("#ferr"),b=$("#save");
- const row={name:$("#nm").value.trim(),category:($("#ct").value&&$("#ct").value!=="__new")?$("#ct").value:"",description:$("#ds").value.trim(),price:Math.max(0,Math.round(+$("#pr").value||0)),stock:Math.max(0,Math.floor(+$("#st").value||0)),online:$("#on").checked,sort:Math.floor(+$("#so").value||0)};
+ const row={name:$("#nm").value.trim(),category:($("#ct").value&&$("#ct").value!=="__new")?$("#ct").value:"",description:$("#ds").value.trim(),price:Math.max(0,Math.round(+$("#pr").value||0)),stock:Math.max(0,Math.floor(+$("#st").value||0)),online:$("#on").checked,sort:Math.floor(+$("#so").value||0),colors:pcols.map(c=>({n:c.n,h:c.h}))};
  if(!row.name){err.textContent="Le nom est obligatoire.";return}
  if(!row.category){err.textContent="Choisissez une collection.";return}
  if($("#pr").value===""){err.textContent="Le prix est obligatoire.";return}
@@ -435,6 +515,94 @@ $("#pf").addEventListener("submit",async e=>{
  }catch(x){err.textContent=(x&&x.message)||"L'enregistrement a échoué. Réessayez."}
  b.disabled=false;b.textContent="Enregistrer";
 });
+
+/* ---- couleurs ---- */
+const PRESETS=[["Noir","#1c1a19"],["Blanc","#f8f6f2"],["Crème","#efe3cc"],["Beige","#d8c3a0"],["Camel","#b5835a"],["Cognac","#9a5a2e"],["Marron","#5c3a24"],["Chocolat","#3e2619"],["Gris","#8d8d8d"],["Taupe","#8b7d6b"],["Rouge","#b3202a"],["Bordeaux","#6d1a2a"],["Rose","#e7a6b4"],["Rose poudré","#e9c9c5"],["Orange","#e07a2e"],["Jaune","#e8c547"],["Vert","#3f6b46"],["Vert olive","#7a7a3a"],["Bleu ciel","#9cc3e6"],["Bleu nuit","#1d2a4a"],["Violet","#6a4a8c"],["Doré","#c9a24a"],["Argenté","#c0c0c0"]];
+let pcols=[];
+const okHex=h=>/^#[0-9a-f]{6}$/i.test(h);
+function drawCols(){
+ $("#cchips").innerHTML=pcols.length?pcols.map((c,i)=>`<span class="cchip"><span class="dot" style="background:${okHex(c.h)?c.h:"#ccc"}"></span>${esc(c.n)}<button type="button" data-crm="${i}" aria-label="Retirer ${esc(c.n)}">✕</button></span>`).join(""):'<span style="font-size:13px;color:var(--soft)">Aucune couleur. Touchez une pastille ci-dessous ou ajoutez la vôtre.</span>';
+}
+function addCol(n,h){
+ n=String(n||"").trim().slice(0,30);h=String(h||"").toLowerCase();
+ if(!n||!okHex(h))return false;
+ if(pcols.length>=20){$("#ferr").textContent="Maximum 20 couleurs.";return false}
+ if(pcols.some(c=>c.n.toLowerCase()===n.toLowerCase()))return false;
+ pcols.push({n,h});drawCols();return true;
+}
+$("#cpre").innerHTML=PRESETS.map(([n,h])=>`<button type="button" data-pn="${esc(n)}" data-ph="${h}" style="background:${h}" title="${esc(n)}" aria-label="Ajouter ${esc(n)}"></button>`).join("");
+$("#cpre").addEventListener("click",e=>{const b=e.target.closest("[data-pn]");if(b)addCol(b.dataset.pn,b.dataset.ph)});
+$("#cchips").addEventListener("click",e=>{const b=e.target.closest("[data-crm]");if(b){pcols.splice(+b.dataset.crm,1);drawCols()}});
+$("#cadd").onclick=()=>{const n=$("#cnm").value.trim();if(!n){$("#cnm").focus();$("#ferr").textContent="Écrivez le nom de la couleur.";return}
+ if(addCol(n,$("#cco").value)){$("#cnm").value="";$("#ferr").textContent=""}};
+$("#cnm").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#cadd").click()}});
+const miniCols=p=>{const c=Array.isArray(p.colors)?p.colors.filter(x=>okHex(x.h)):[];return c.length?`<div class="cmini" title="${esc(c.map(x=>x.n).join(", "))}">${c.slice(0,8).map(x=>`<span class="dot" style="background:${x.h}"></span>`).join("")}${c.length>8?`<small>+${c.length-8}</small>`:""}</div>`:""};
+
+/* ---- commandes ---- */
+let orders=[],oview="l",oprodF="";
+const OST={nouvelle:"Nouvelle",confirmee:"Confirmée",livree:"Livrée",annulee:"Annulée"};
+const fdate=t=>new Date(t).toLocaleString("fr-MA",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+const waNum=p=>{let d=String(p||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.startsWith("0"))d="212"+d.slice(1);return d};
+async function loadOrders(quiet){
+ if(!quiet&&!orders.length)$("#olist").innerHTML='<p class="empty">Chargement…</p>';
+ const r=await api("/api/admin/orders");
+ if(r.error){if(!quiet)$("#olist").innerHTML='<p class="empty">Impossible de charger les commandes. Vérifiez la connexion.</p>';return}
+ orders=r.data||[];renderOrders();
+}
+function inPeriod(o){const v=$("#oper").value;if(!v)return true;const d=new Date();
+ if(v==="m")return o.created_at>=new Date(d.getFullYear(),d.getMonth(),1).getTime();
+ if(v==="1")return o.created_at>=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
+ return o.created_at>=Date.now()-(+v)*864e5}
+function renderOrders(){
+ const n=orders.filter(o=>o.status==="nouvelle").length;$("#onb").textContent=n;$("#onb").hidden=!n;
+ const per=orders.filter(inPeriod),live=per.filter(o=>o.status!=="annulee");
+ const ca=per.filter(o=>o.status==="livree").reduce((t,o)=>t+o.total,0);
+ const enc=per.filter(o=>o.status==="confirmee").reduce((t,o)=>t+o.total,0);
+ $("#okpis").innerHTML=[["Nouvelles",per.filter(o=>o.status==="nouvelle").length],["Confirmées",per.filter(o=>o.status==="confirmee").length],["Livrées",per.filter(o=>o.status==="livree").length],["Annulées",per.filter(o=>o.status==="annulee").length],["CA livré",dh(ca)],["En cours",dh(enc)]].map(([l,v])=>`<div class="kpi"><small>${l}</small><b>${v}</b></div>`).join("");
+ $("#ovl").setAttribute("aria-selected",oview==="l");$("#ovp").setAttribute("aria-selected",oview==="p");
+ $("#olist").hidden=oview!=="l";$("#oprod").hidden=oview!=="p";
+ const pn=oprodF&&(orders.flatMap(o=>o.items).find(i=>i.id===oprodF)||{}).name;
+ $("#opf").hidden=!(oview==="l"&&oprodF);$("#opf").innerHTML=pn?`Produit : ${esc(pn)} <button type="button" id="opfx">✕ Retirer le filtre</button>`:"";
+ const q=$("#oq").value.trim().toLowerCase(),st=$("#ost").value;
+ const list=per.filter(o=>(!st||o.status===st)&&(!oprodF||o.items.some(i=>i.id===oprodF))&&(!q||[o.id,o.name,o.phone,o.city,o.addr,...o.items.map(i=>i.name)].join(" ").toLowerCase().includes(q)));
+ if(oview==="l"){
+  $("#olist").innerHTML=list.length?list.map(o=>`<article class="od st-${o.status}" data-oid="${esc(o.id)}">
+  <div class="odh"><div><b>${esc(o.id)}</b><time datetime="${new Date(o.created_at).toISOString()}">${fdate(o.created_at)}</time></div><span class="pill ${o.status}">${OST[o.status]||esc(o.status)}${o.status==="annulee"&&o.cancelled_by?` · par ${o.cancelled_by==="client"?"la cliente":"la boutique"}`:""}</span></div>
+  <div class="odb"><div class="oit">${o.items.map(i=>`<div class="oi"><img src="${esc(safeImg(i.img))}" alt="" loading="lazy"><div class="n">${esc(i.name)}<small>${i.q} × ${dh(i.price)}</small></div><span class="t">${dh(i.price*i.q)}</span></div>`).join("")}
+   <div class="otot"><div><span>Sous-total</span><span>${dh(o.sub)}</span></div><div><span>${o.mode==="ret"?"Retrait en boutique":"Livraison"}</span><span>${o.del?dh(o.del):"Gratuit"}</span></div><div class="g"><span>Total</span><span>${dh(o.total)}</span></div></div></div>
+   <div class="ocl"><span class="nm">${esc(o.name)}</span><a href="tel:${esc(o.phone.replace(/[^\d+]/g,""))}">📞 ${esc(o.phone)}</a><span>📍 ${esc(o.city||"—")}</span>${o.addr?`<span>🏠 ${esc(o.addr)}</span>`:""}<span>🚚 ${o.mode==="ret"?"Retrait en boutique":"Livraison à domicile"}</span>${o.note?`<div class="nt">📝 ${esc(o.note)}</div>`:""}</div></div>
+  <div class="oft"><label class="sr" for="os-${esc(o.id)}">Statut</label><select id="os-${esc(o.id)}" data-ost>${Object.entries(OST).map(([k,v])=>`<option value="${k}" ${k===o.status?"selected":""}>${v}</option>`).join("")}</select>
+   <a class="wa" href="https://wa.me/${waNum(o.phone)}?text=${encodeURIComponent("Salam "+o.name+", Rawan Luxury ici, concernant votre commande "+o.id+" ("+dh(o.total)+").")}" target="_blank" rel="noopener">WhatsApp cliente</a>
+   <input data-onote maxlength="500" placeholder="Note interne (ex : livrée par Amana)" value="${esc(o.admin_note||"")}" aria-label="Note interne">
+   <button type="button" class="del" data-odel>Supprimer</button></div></article>`).join(""):`<p class="empty">${orders.length?"Aucune commande pour ce filtre.":"Aucune commande pour le moment. Les commandes envoyées sur WhatsApp depuis le site apparaîtront ici."}</p>`;
+ }else{
+  const m={};
+  for(const o of per){if(st&&o.status!==st)continue;for(const i of o.items){const x=m[i.id]||(m[i.id]={id:i.id,name:i.name,img:i.img,orders:0,q:0,ql:0,ca:0,cx:0});x.name=i.name;x.img=i.img||x.img;
+   if(o.status==="annulee"){x.cx+=i.q;continue}x.orders++;x.q+=i.q;if(o.status==="livree"){x.ql+=i.q;x.ca+=i.q*i.price}}}
+  const rows=Object.values(m).filter(x=>!q||x.name.toLowerCase().includes(q)).sort((a,b)=>b.q-a.q||b.ca-a.ca);
+  const cur=id=>items.find(p=>p.id===id);
+  $("#oprod").innerHTML=rows.length?`<div class="oph"><span></span><span>Produit</span><span>Commandes</span><span>Qté commandée</span><span>Livrés</span><span>CA livré</span></div>`+rows.map(x=>{const p=cur(x.id);return `<button type="button" class="opr" data-opid="${esc(x.id)}"><img src="${esc(safeImg(p?.image_url||x.img))}" alt="" loading="lazy"><span class="n">${esc(p?.name||x.name)}<small>${p?`Stock actuel : ${p.stock}`:"Produit supprimé"}${x.cx?` · ${x.cx} annulé(s)`:""}</small></span><span class="c x">Commandes<b>${x.orders}</b></span><span class="c">Qté<b>${x.q}</b></span><span class="c x">Livrés<b>${x.ql}</b></span><span class="c">CA livré<b>${dh(x.ca)}</b></span></button>`}).join(""):'<p class="empty">Aucune vente pour cette période.</p>';
+ }
+}
+$("#ovl").onclick=()=>{oview="l";renderOrders()};$("#ovp").onclick=()=>{oview="p";renderOrders()};
+$("#oref").onclick=()=>loadOrders();
+["#oq","#ost","#oper"].forEach(k=>$(k).addEventListener(k==="#oq"?"input":"change",renderOrders));
+$("#opf").addEventListener("click",e=>{if(e.target.closest("#opfx")){oprodF="";renderOrders()}});
+$("#oprod").addEventListener("click",e=>{const b=e.target.closest("[data-opid]");if(!b)return;oprodF=b.dataset.opid;oview="l";$("#oq").value="";renderOrders();window.scrollTo({top:0,behavior:"smooth"})});
+async function patchOrder(id,ch,msg){const r=await api("/api/admin/orders/"+encodeURIComponent(id),{...J(ch),method:"PATCH"});
+ if(r.error){toast(r.error.message||"Échec de l'enregistrement");renderOrders();return}
+ orders=orders.map(o=>o.id===id?r.data:o);renderOrders();if(msg)toast(msg);
+ if("status" in ch)load();}
+$("#olist").addEventListener("change",e=>{const c=e.target.closest("[data-oid]");if(!c)return;const id=c.dataset.oid;
+ if(e.target.matches("[data-ost]")){const v=e.target.value,o=orders.find(x=>x.id===id);
+  if(v==="annulee"&&!confirm(`Annuler la commande ${id} ?${o?.stock_applied?" Le stock sera remis.":""}`)){e.target.value=o.status;return}
+  patchOrder(id,{status:v},`Commande ${OST[v].toLowerCase()} ✓${(v==="confirmee"||v==="livree")&&!o?.stock_applied?" · stock mis à jour":""}`)}
+ if(e.target.matches("[data-onote]"))patchOrder(id,{admin_note:e.target.value.trim()},"Note enregistrée ✓")});
+$("#olist").addEventListener("click",async e=>{const b=e.target.closest("[data-odel]");if(!b)return;const id=b.closest("[data-oid]").dataset.oid;
+ if(!confirm(`Supprimer définitivement la commande ${id} ? Le stock ne sera pas modifié.`))return;
+ const r=await api("/api/admin/orders/"+encodeURIComponent(id),{method:"DELETE"});if(r.error){toast("Suppression impossible");return}
+ orders=orders.filter(o=>o.id!==id);renderOrders();toast("Commande supprimée")});
+setInterval(()=>{if(!document.hidden&&!$("#app").hidden)loadOrders(true)},60000);
 
 start();
 }

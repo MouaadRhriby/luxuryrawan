@@ -1,14 +1,20 @@
 // Rawan Luxury — API Cloudflare Worker
 // Public  : GET /api/products, GET /media/<clé>
 // Auth    : GET /api/setup, POST /api/setup, POST /api/login, POST /api/logout, GET /api/me
+// Commandes: POST /api/orders, POST /api/orders/<id>/cancel · admin : GET /api/admin/orders, PATCH/DELETE /api/admin/orders/<id>
 // Admin   : GET/POST /api/admin/products, PATCH/DELETE /api/admin/products/<id>, POST /api/admin/upload
 
 const SESSION_DAYS = 30;
 const MAX_PHOTOS = 8;
+const MAX_COLORS = 20;
 const MAX_UPLOAD = 5 * 1024 * 1024;
 const LOGIN_WINDOW = 15 * 60 * 1000;
 const LOGIN_MAX_FAILS = 8;
 const PBKDF2_ITER = 100000;
+const DELIVERY = 35;
+const ORDER_WINDOW = 10 * 60 * 1000;
+const ORDER_MAX = 6;            // commandes max par IP / 10 min
+const ORDER_STATUSES = ["nouvelle", "confirmee", "livree", "annulee"];
 const IMG_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
 export default {
@@ -26,6 +32,9 @@ export default {
       if (p === "/api/setup" && req.method === "POST") return setup(req, env);
       if (p === "/api/login" && req.method === "POST") return login(req, env);
       if (p === "/api/logout" && req.method === "POST") return logout(req, env);
+      if (p === "/api/orders" && req.method === "POST") return createOrder(req, env);
+      const oc = p.match(/^\/api\/orders\/(RL-[A-Z0-9]{4,16})\/cancel$/);
+      if (oc && req.method === "POST") return clientCancel(req, env, oc[1]);
       if (p === "/api/me" && req.method === "GET") {
         const s = await session(req, env);
         return s ? json({ email: s.email }) : json({ error: "non connecté" }, 401);
@@ -43,6 +52,10 @@ export default {
         const c = rest.match(/^collections\/([\w-]{1,64})$/);
         if (c && req.method === "PATCH") return updateCollection(req, env, url, c[1]);
         if (c && req.method === "DELETE") return deleteCollection(env, url, c[1]);
+        if (rest === "orders" && req.method === "GET") return adminOrders(env);
+        const o = rest.match(/^orders\/(RL-[A-Z0-9]{4,16})$/);
+        if (o && req.method === "PATCH") return updateOrder(req, env, o[1]);
+        if (o && req.method === "DELETE") return deleteOrder(env, o[1]);
         const m = rest.match(/^products\/([\w-]{1,64})$/);
         if (m && req.method === "PATCH") return updateProduct(req, env, url, m[1]);
         if (m && req.method === "DELETE") return deleteProduct(env, url, m[1]);
@@ -106,9 +119,12 @@ function mediaBase(env, url) {
 function rowOut(r) {
   let images = [];
   try { images = JSON.parse(r.images || "[]"); } catch {}
+  let colors = [];
+  try { colors = JSON.parse(r.colors || "[]"); } catch {}
+  if (!Array.isArray(colors)) colors = [];
   return {
     id: r.id, name: r.name, category: r.category, description: r.description,
-    price: r.price, stock: r.stock, images, image_url: images[0] || null,
+    price: r.price, stock: r.stock, images, image_url: images[0] || null, colors,
     online: !!r.online, sort: r.sort, created_at: r.created_at, updated_at: r.updated_at,
   };
 }
@@ -161,6 +177,16 @@ function readProduct(b, env, url, partial) {
     if (!imgs.every((u) => validImageUrl(u, env, url))) err("Photo invalide.");
     out.images = JSON.stringify(imgs);
   }
+  if (!partial || "colors" in b) {
+    const cs = Array.isArray(b.colors) ? b.colors : [];
+    if (cs.length > MAX_COLORS) err(`Maximum ${MAX_COLORS} couleurs.`);
+    const clean = cs.map((c) => ({
+      n: String(c?.n ?? "").trim().slice(0, 30),
+      h: String(c?.h ?? "").trim().toLowerCase(),
+    }));
+    if (!clean.every((c) => c.n && /^#[0-9a-f]{6}$/.test(c.h))) err("Couleur invalide (nom + code couleur).");
+    out.colors = JSON.stringify(clean);
+  }
   return out;
 }
 async function createProduct(req, env, url) {
@@ -170,8 +196,8 @@ async function createProduct(req, env, url) {
   await ensureCollection(env, d.category);
   const id = randomB64(9);
   await env.DB.prepare(
-    "INSERT INTO products (id,name,category,description,price,stock,images,online,sort) VALUES (?,?,?,?,?,?,?,?,?)"
-  ).bind(id, d.name, d.category, d.description, d.price, d.stock, d.images, d.online, d.sort).run();
+    "INSERT INTO products (id,name,category,description,price,stock,images,colors,online,sort) VALUES (?,?,?,?,?,?,?,?,?,?)"
+  ).bind(id, d.name, d.category, d.description, d.price, d.stock, d.images, d.colors, d.online, d.sort).run();
   const r = await env.DB.prepare("SELECT * FROM products WHERE id = ?").bind(id).first();
   return json(rowOut(r), 201);
 }
@@ -403,5 +429,109 @@ async function deleteCollection(env, url, id) {
   if (n.n > 0) return json({ error: `Cette collection contient ${n.n} produit(s). Déplacez-les ou supprimez-les d'abord.` }, 409);
   await env.DB.prepare("DELETE FROM collections WHERE id = ?").bind(id).run();
   if (c.image && !(await coverInUse(env, c.image))) await removeMedia(env, url, [c.image]);
+  return json({ ok: true });
+}
+
+/* ---------------- commandes ---------------- */
+const txt = (v, max) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
+function orderOut(r) {
+  let items = [];
+  try { items = JSON.parse(r.items || "[]"); } catch {}
+  return {
+    id: r.id, created_at: r.created_at, updated_at: r.updated_at, status: r.status,
+    name: r.name, phone: r.phone, city: r.city, addr: r.addr, note: r.note, mode: r.mode,
+    items, sub: r.sub, del: r.del, total: r.total, admin_note: r.admin_note,
+    cancelled_by: r.cancelled_by, stock_applied: !!r.stock_applied,
+  };
+}
+async function createOrder(req, env) {
+  const ip = await sha256("o:" + (req.headers.get("cf-connecting-ip") || "local"));
+  const now = Date.now();
+  await env.DB.prepare("DELETE FROM order_hits WHERE at < ?").bind(now - ORDER_WINDOW).run();
+  const hit = await env.DB.prepare("SELECT COUNT(*) AS n FROM order_hits WHERE ip = ?").bind(ip).first();
+  if ((hit?.n || 0) >= ORDER_MAX) return json({ error: "Trop de commandes. Réessayez plus tard." }, 429);
+
+  const b = await body(req);
+  if (!b) return json({ error: "données invalides" }, 400);
+  const id = txt(b.id, 20);
+  const token = txt(b.token, 80);
+  const name = txt(b.name, 80), phone = txt(b.phone, 30), city = txt(b.city, 80);
+  const addr = txt(b.addr, 300), note = txt(b.note, 500);
+  const mode = b.mode === "ret" ? "ret" : "liv";
+  if (!/^RL-[A-Z0-9]{4,16}$/.test(id)) return json({ error: "numéro invalide" }, 400);
+  if (token.length < 16) return json({ error: "jeton invalide" }, 400);
+  if (name.length < 2 || !/^[+\d\s().-]{8,30}$/.test(phone)) return json({ error: "nom ou téléphone invalide" }, 400);
+  const raw = Array.isArray(b.items) ? b.items.slice(0, 30) : [];
+  if (!raw.length) return json({ error: "panier vide" }, 400);
+
+  const ids = [...new Set(raw.map((x) => txt(x?.id, 64)).filter(Boolean))];
+  const ph = ids.map(() => "?").join(",");
+  const rows = ids.length ? (await env.DB.prepare(`SELECT id, name, price, images, online FROM products WHERE id IN (${ph})`).bind(...ids).all()).results : [];
+  const byId = Object.fromEntries(rows.map((r) => [r.id, r]));
+  const items = [];
+  for (const x of raw) {
+    const r = byId[txt(x?.id, 64)];
+    const q = Math.floor(+x?.q || 0);
+    if (!r || !r.online || !(r.price > 0) || q < 1 || q > 99) return json({ error: "article indisponible" }, 400);
+    let img = "";
+    try { img = JSON.parse(r.images || "[]")[0] || ""; } catch {}
+    const f = items.find((i) => i.id === r.id);
+    if (f) f.q = Math.min(99, f.q + q); else items.push({ id: r.id, name: r.name, price: r.price, q, img });
+  }
+  const sub = items.reduce((t, i) => t + i.price * i.q, 0);
+  const del = mode === "ret" ? 0 : DELIVERY;
+  try {
+    await env.DB.prepare(
+      "INSERT INTO orders (id,created_at,updated_at,status,name,phone,city,addr,note,mode,items,sub,del,total,token_hash) VALUES (?,?,?,'nouvelle',?,?,?,?,?,?,?,?,?,?,?)"
+    ).bind(id, now, now, name, phone, city, addr, note, mode, JSON.stringify(items), sub, del, sub + del, await sha256(token)).run();
+  } catch (e) {
+    if (String(e).includes("UNIQUE")) return json({ error: "commande déjà enregistrée" }, 409);
+    throw e;
+  }
+  await env.DB.prepare("INSERT INTO order_hits (ip, at) VALUES (?, ?)").bind(ip, now).run();
+  return json({ ok: true, id, total: sub + del }, 201);
+}
+async function applyStock(env, items, sign) {
+  const st = items.map((i) => env.DB.prepare("UPDATE products SET stock = MAX(0, stock + ?) WHERE id = ?").bind(sign * i.q, i.id));
+  if (st.length) await env.DB.batch(st);
+}
+async function setStatus(env, row, status, extra = {}) {
+  const items = orderOut(row).items;
+  let applied = row.stock_applied;
+  // stock retiré à la confirmation (ou livraison), remis si la commande est annulée
+  if ((status === "confirmee" || status === "livree") && !applied) { await applyStock(env, items, -1); applied = 1; }
+  if (status === "annulee" && applied) { await applyStock(env, items, +1); applied = 0; }
+  const cb = status !== "annulee" ? "" : row.status === "annulee" ? (row.cancelled_by || "boutique") : (extra.cancelled_by || "boutique");
+  const note = extra.admin_note ?? row.admin_note;
+  await env.DB.prepare("UPDATE orders SET status=?, stock_applied=?, cancelled_by=?, admin_note=?, updated_at=? WHERE id=?")
+    .bind(status, applied, cb, note, Date.now(), row.id).run();
+  return env.DB.prepare("SELECT * FROM orders WHERE id = ?").bind(row.id).first();
+}
+async function clientCancel(req, env, id) {
+  const b = await body(req);
+  const row = await env.DB.prepare("SELECT * FROM orders WHERE id = ?").bind(id).first();
+  if (!row || !safeEqual(row.token_hash, await sha256(txt(b?.token, 80)))) return json({ error: "introuvable" }, 404);
+  if (row.status === "annulee") return json({ ok: true });
+  if (row.status === "livree") return json({ error: "Commande déjà livrée." }, 409);
+  await setStatus(env, row, "annulee", { cancelled_by: "client" });
+  return json({ ok: true });
+}
+async function adminOrders(env) {
+  const { results } = await env.DB.prepare("SELECT * FROM orders ORDER BY created_at DESC LIMIT 2000").all();
+  return json(results.map(orderOut));
+}
+async function updateOrder(req, env, id) {
+  const b = await body(req);
+  const row = await env.DB.prepare("SELECT * FROM orders WHERE id = ?").bind(id).first();
+  if (!row) return json({ error: "introuvable" }, 404);
+  const status = b?.status ?? row.status;
+  if (!ORDER_STATUSES.includes(status)) return json({ error: "statut invalide" }, 400);
+  const extra = { cancelled_by: "boutique" };
+  if (b && "admin_note" in b) extra.admin_note = txt(b.admin_note, 500);
+  const r = await setStatus(env, row, status, extra);
+  return json(orderOut(r));
+}
+async function deleteOrder(env, id) {
+  await env.DB.prepare("DELETE FROM orders WHERE id = ?").bind(id).run();
   return json({ ok: true });
 }
